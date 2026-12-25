@@ -1259,6 +1259,108 @@ body.light .api-card{background:var(--surface);box-shadow:0 8px 28px rgba(15,23,
   .api-btn-row{grid-template-columns:1fr}
 }
 
+/* App Update view */
+.upd-wrap{max-width:620px;width:100%;display:grid;gap:16px}
+.upd-card{
+  background:linear-gradient(180deg,var(--surface),#10141c);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 16px 50px rgba(0,0,0,.35);
+}
+body.light .upd-card{background:var(--surface);box-shadow:0 8px 28px rgba(15,23,42,.08)}
+.upd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.upd-head h2{margin:0;font-size:17px;font-weight:700}
+.upd-head p{color:var(--muted);font-size:13px;margin:4px 0 0;line-height:1.5}
+.upd-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:600;white-space:nowrap;
+  padding:6px 11px;border-radius:999px;
+  background:rgba(255,122,47,.12);color:#ffab5e;
+  border:1px solid rgba(255,122,47,.3);
+}
+.upd-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff7a2f;box-shadow:0 0 10px #ff7a2f}
+.upd-pill.ok{background:rgba(52,211,153,.1);color:#34d399;border-color:rgba(52,211,153,.28)}
+.upd-pill.ok::before{background:#34d399;box-shadow:0 0 10px #34d399}
+.upd-pill.err{background:rgba(248,113,113,.12);color:#f87171;border-color:rgba(248,113,113,.3)}
+.upd-pill.err::before{background:#f87171;box-shadow:0 0 10px #f87171}
+.upd-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:linear-gradient(135deg,rgba(255,122,47,.12),rgba(255,171,94,.03));
+  border:1px solid rgba(255,122,47,.22);
+  border-radius:14px;padding:18px;
+}
+.upd-hero .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.upd-hero .num{font-size:21px;font-weight:700;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.upd-hero .num small{font-size:12.5px;color:var(--muted);font-weight:500}
+.upd-arrow{color:#ff7a2f;font-size:20px;font-weight:700}
+.upd-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.upd-meta-item{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.upd-meta-item .k{font-size:11px;color:var(--muted)}
+.upd-meta-item .v{font-size:13px;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upd-uptodate{
+  display:none;align-items:center;gap:12px;margin-top:14px;
+  background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);
+  border-radius:14px;padding:14px 16px;font-size:14px;
+}
+.upd-uptodate.show{display:flex}
+.upd-uptodate small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.upd-check{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:#34d399;color:#052e16;display:grid;place-items:center;font-weight:800;
+}
+.upd-notes{
+  display:none;margin-top:14px;background:var(--bg);border:1px solid var(--border);
+  border-radius:14px;padding:16px;
+}
+.upd-notes.show{display:block}
+.upd-notes h3{font-size:13px;font-weight:600;margin:0 0 10px}
+.upd-notes ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+.upd-notes li{font-size:13px;color:var(--ink-soft);line-height:1.5;padding-left:18px;position:relative}
+.upd-notes li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:2px;background:#ff7a2f}
+.upd-progress{margin-top:16px;display:none}
+.upd-progress.show{display:block}
+.upd-progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.upd-bar{height:8px;background:var(--bg);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.upd-bar-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#ff7a2f,#ffab5e);
+  box-shadow:0 0 14px rgba(255,122,47,.45);
+  transition:width .3s ease;
+}
+.upd-error-box{
+  display:none;margin-top:14px;background:rgba(248,113,113,.1);
+  border:1px solid rgba(248,113,113,.3);color:#fca5a5;
+  border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;
+}
+body.light .upd-error-box{color:#b91c1c}
+.upd-error-box.show{display:block}
+.upd-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.upd-btn-row .small-btn,.upd-btn-row .api-btn-primary{margin-top:0;padding:12px 14px;font-size:13.5px;border-radius:12px;text-align:center}
+.upd-toggle-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 0;border-top:1px solid var(--border);margin-top:18px;
+}
+.upd-toggle-row .t{font-size:14px;font-weight:600}
+.upd-toggle-row .d{font-size:12px;color:var(--muted);margin-top:3px}
+.upd-card select,.upd-card input[type=text]{
+  width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--border);
+  border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit;outline:none;
+}
+.upd-card input[type=text]:focus,.upd-card select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,122,47,.12)}
+.upd-card select{
+  appearance:none;cursor:pointer;padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff7a2f' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+}
+.upd-field{display:flex;gap:8px}
+.upd-field input{flex:1}
+@media(max-width:520px){
+  .upd-card{padding:20px}
+  .upd-meta-grid,.upd-btn-row{grid-template-columns:1fr}
+  .upd-hero{flex-direction:column;align-items:flex-start}
+}
+
 /* ===== MODALS ===== */
 .modal-backdrop{
   position:fixed;
@@ -1479,6 +1581,13 @@ body.light .api-card{background:var(--surface);box-shadow:0 8px 28px rgba(15,23,
       </span>
       API Keys
       <span id="apiDot" class="dot dot-red" title="Not connected"></span>
+    </button>
+    <button id="navUpdate" class="nav-item" type="button">
+      <span class="nav-ico-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      </span>
+      App Update
+      <span id="navUpdateDot" class="dot hidden" title="Update available"></span>
     </button>
     <button id="navExport" class="nav-item" type="button">
       <span class="nav-ico-box">
@@ -1831,26 +1940,103 @@ body.light .api-card{background:var(--surface);box-shadow:0 8px 28px rgba(15,23,
         </div>
         <p id="apiMsg" class="status hidden" style="margin-top:12px"></p>
         <p id="apiErr" class="error hidden" role="alert" style="margin-top:12px"></p>
-
-        <div class="api-divider"></div>
-
-        <div class="api-section-title">App Updates</div>
-        <div class="api-meta" id="updateCurrentInfo">Installed version <b>v1.3.0 (Build 10)</b></div>
-
-        <label for="updateUrlInput" class="field-label">Update Feed URL</label>
-        <input type="text" id="updateUrlInput" placeholder="e.g. username/Pixlore or https://.../update.json" autocomplete="off">
-        <p class="api-hint">Use a GitHub repo (username/repo) or a direct link to an update.json file.</p>
-
-        <div class="api-btn-row">
-          <button id="saveUpdateUrlBtn" class="small-btn api-btn-accent" type="button">Save Feed URL</button>
-          <button id="checkUpdateBtn" class="small-btn api-btn-accent" type="button">Check for Updates</button>
-        </div>
-        <p id="updateCheckMsg" class="muted" style="margin:10px 0 0"></p>
-        <p class="muted" id="apiVersionInfo" style="margin:10px 0 0"></p>
       </div>
 
       <div class="api-footer">
         <span class="ver" id="apiFooterVer">Pixlore v1.3.0</span> &middot; No key is saved in the code. Your key is sent only to Google Gemini API.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: APP UPDATE ===== -->
+  <section id="viewUpdate" class="hidden">
+    <div class="upd-wrap">
+      <div class="card upd-card">
+        <div class="upd-head">
+          <div>
+            <h2>Pixlore Version</h2>
+            <p id="updSub">Checking your installed version against the update feed.</p>
+          </div>
+          <span class="upd-pill ok" id="updPill">Up to date</span>
+        </div>
+
+        <div class="upd-hero">
+          <div>
+            <div class="k">Installed</div>
+            <div class="num" id="updInstalledNum">v1.3.0 <small>Build 10</small></div>
+          </div>
+          <div class="upd-arrow" id="updArrow">&rarr;</div>
+          <div>
+            <div class="k">Latest</div>
+            <div class="num" id="updLatestNum">v1.3.0 <small>Build 10</small></div>
+          </div>
+        </div>
+
+        <div class="upd-meta-grid">
+          <div class="upd-meta-item"><div class="k">Last checked</div><div class="v" id="updLastChecked">Just now</div></div>
+          <div class="upd-meta-item"><div class="k">Channel</div><div class="v" id="updChannelVal">Stable</div></div>
+          <div class="upd-meta-item"><div class="k">Source</div><div class="v" id="updSourceVal">GitHub Feed</div></div>
+        </div>
+
+        <div class="upd-uptodate show" id="updUptodate">
+          <div class="upd-check">&#10003;</div>
+          <div>
+            You're on the latest version
+            <small id="updUpToDateSub">Pixlore v1.3.0 is up to date.</small>
+          </div>
+        </div>
+
+        <div class="upd-notes" id="updNotes">
+          <h3 id="updNotesTitle">What's new</h3>
+          <ul id="updNotesList"></ul>
+        </div>
+
+        <div class="upd-progress" id="updProgress">
+          <div class="upd-progress-top"><span id="updProgressLabel">Downloading update…</span><span id="updProgressPct">0%</span></div>
+          <div class="upd-bar"><div class="upd-bar-fill" id="updBarFill"></div></div>
+        </div>
+
+        <div class="upd-error-box" id="updErrorBox">
+          <strong>Could not check for updates.</strong><br>
+          <span id="updErrorText">The update feed did not respond. Check your internet connection or the feed URL, then try again.</span>
+        </div>
+
+        <div class="upd-btn-row" id="updMainActions">
+          <button class="api-btn-primary hidden" id="updInstallBtn" type="button">Download &amp; Install</button>
+          <button class="small-btn hidden" id="updLaterBtn" type="button">Remind Me Later</button>
+        </div>
+        <div class="upd-btn-row" id="updSecondaryActions">
+          <button class="small-btn api-btn-accent" id="checkUpdateBtn" type="button">Check for Updates</button>
+          <button class="small-btn hidden" id="updSkipBtn" type="button">Skip This Version</button>
+        </div>
+        <p id="updateCheckMsg" class="muted" style="margin:10px 0 0"></p>
+
+        <div class="upd-toggle-row">
+          <div>
+            <div class="t">Automatic update checks</div>
+            <div class="d">Check for new versions every time Pixlore opens.</div>
+          </div>
+          <label class="switch" aria-label="Automatic update checks">
+            <input type="checkbox" id="autoCheckToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <label for="updChannelSelect" class="field-label">Update channel</label>
+        <select id="updChannelSelect">
+          <option value="Stable" selected>Stable</option>
+          <option value="Beta">Beta (early access)</option>
+        </select>
+
+        <label for="updateUrlInput" class="field-label">Update feed URL</label>
+        <div class="upd-field">
+          <input id="updateUrlInput" type="text" placeholder="e.g. username/Pixlore or https://.../update.json" autocomplete="off">
+          <button class="small-btn api-btn-sm" id="saveUpdateUrlBtn" type="button">Save</button>
+        </div>
+      </div>
+
+      <div class="api-footer">
+        <span class="ver" id="updFooterVer">Pixlore v1.3.0</span> &middot; Updates are downloaded from the feed you set above.
       </div>
     </div>
   </section>
@@ -2357,9 +2543,11 @@ function getInstalledVersion() {
 
 const installedVer = getInstalledVersion();
 $('appVersionBadge').textContent = `v${installedVer.name}`;
-$('apiVersionInfo').textContent = `Pixlore v${installedVer.name} • No key is saved in the code. Your key is sent only to Google Gemini API.`;
-$('updateCurrentInfo').innerHTML = `Installed version <b>v${installedVer.name} (Build ${installedVer.code})</b>`;
 if ($('apiFooterVer')) $('apiFooterVer').textContent = `Pixlore v${installedVer.name}`;
+if ($('updFooterVer')) $('updFooterVer').textContent = `Pixlore v${installedVer.name}`;
+if ($('updInstalledNum')) $('updInstalledNum').innerHTML = `v${installedVer.name} <small>Build ${installedVer.code}</small>`;
+if ($('updLatestNum')) $('updLatestNum').innerHTML = `v${installedVer.name} <small>Build ${installedVer.code}</small>`;
+if ($('updUpToDateSub')) $('updUpToDateSub').textContent = `Pixlore v${installedVer.name} is up to date.`;
 
 $('brandLogo').addEventListener('error', () => {
   $('brandLogoWrap').textContent = 'P';
@@ -2487,7 +2675,8 @@ const VIEW_META = {
   home: { id: 'viewHome', nav: 'navHome', title: 'Home', sub: 'Everything for your stock work, in one place.' },
   history: { id: 'viewHistory', nav: 'navHistory', title: 'History', sub: 'Browse and re-export your recent metadata batches.' },
   templates: { id: 'viewTemplates', nav: 'navTemplates', title: 'Templates', sub: 'One-click presets for faster stock metadata.' },
-  api: { id: 'viewApi', nav: 'navApi', title: 'API Keys', sub: 'Connect Google Gemini AI and manage updates.' }
+  api: { id: 'viewApi', nav: 'navApi', title: 'API Keys', sub: 'Connect Google Gemini AI with your API key.' },
+  update: { id: 'viewUpdate', nav: 'navUpdate', title: 'App Updates', sub: 'Keep Pixlore up to date with the latest features and fixes.' }
 };
 
 function switchView(name) {
@@ -2503,10 +2692,20 @@ function switchView(name) {
     $('apiKeyInput').value = getKey();
     $('apiKeyInput').type = 'password';
     $('showKeyBtn').textContent = 'Show';
-    $('updateUrlInput').value = getUpdateUrl();
     $('apiMsg').classList.add('hidden');
     $('apiErr').classList.add('hidden');
     refreshKeyUI();
+  }
+  if (name === 'update') {
+    $('updateUrlInput').value = getUpdateUrl();
+    if ($('autoCheckToggle')) $('autoCheckToggle').checked = localStorage.getItem('pixlore_auto_check') !== '0';
+    if ($('updChannelSelect')) {
+      const ch = localStorage.getItem('pixlore_update_channel') || 'Stable';
+      $('updChannelSelect').value = ch;
+      if ($('updChannelVal')) $('updChannelVal').textContent = ch;
+    }
+    if (pendingUpdate) renderUpdateViewState('available', pendingUpdate);
+    else renderUpdateViewState('uptodate');
   }
 }
 
@@ -2514,6 +2713,7 @@ $('navHome').onclick = () => switchView('home');
 $('navHistory').onclick = () => switchView('history');
 $('navTemplates').onclick = () => switchView('templates');
 $('navApi').onclick = () => switchView('api');
+if ($('navUpdate')) $('navUpdate').onclick = () => switchView('update');
 $('topApiBtn').onclick = () => switchView('api');
 $('navExport').onclick = () => {
   switchView('home');
@@ -2521,7 +2721,7 @@ $('navExport').onclick = () => {
 };
 $('versionCardBtn').onclick = () => {
   if (pendingUpdate) showUpdateModal(pendingUpdate);
-  else { switchView('api'); $('checkUpdateBtn').click(); }
+  else { switchView('update'); $('checkUpdateBtn').click(); }
 };
 $('newBatchBtn').onclick = () => {
   switchView('home');
@@ -3459,10 +3659,82 @@ function setUpdateBadge(hasUpdate) {
       topDot.className = 'dot hidden';
     }
   }
+  if ($('navUpdateDot')) {
+    $('navUpdateDot').className = hasUpdate ? 'dot dot-amber' : 'dot hidden';
+  }
+}
+function renderUpdateViewState(state, payload) {
+  if (!$('viewUpdate')) return;
+  const pill = $('updPill');
+  const sub = $('updSub');
+  const latestNum = $('updLatestNum');
+  const uptodate = $('updUptodate');
+  const notes = $('updNotes');
+  const notesTitle = $('updNotesTitle');
+  const notesList = $('updNotesList');
+  const progress = $('updProgress');
+  const errBox = $('updErrorBox');
+  const errText = $('updErrorText');
+  const installBtn = $('updInstallBtn');
+  const laterBtn = $('updLaterBtn');
+  const skipBtn = $('updSkipBtn');
+  const mainActions = $('updMainActions');
+  const secActions = $('updSecondaryActions');
+
+  uptodate.classList.remove('show');
+  notes.classList.remove('show');
+  progress.classList.remove('show');
+  errBox.classList.remove('show');
+  installBtn.classList.add('hidden');
+  laterBtn.classList.add('hidden');
+  skipBtn.classList.add('hidden');
+  mainActions.style.display = 'grid';
+  secActions.style.display = 'grid';
+  if ($('updLastChecked')) $('updLastChecked').textContent = 'Just now';
+
+  if (state === 'available' && payload) {
+    pill.textContent = 'Update available';
+    pill.className = 'upd-pill';
+    sub.textContent = 'A new version is ready to install.';
+    latestNum.innerHTML = `v${payload.versionName} <small>Build ${payload.versionCode || installedVer.code}</small>`;
+    notesTitle.textContent = `What's new in v${payload.versionName}`;
+    const rawNotes = String(payload.notes || 'Bug fixes and improvements.');
+    notesList.innerHTML = '';
+    rawNotes.split(/\r?\n|(?<=\.)\s+/).map(s => s.trim()).filter(Boolean).forEach(line => {
+      const li = document.createElement('li');
+      li.textContent = line;
+      notesList.appendChild(li);
+    });
+    notes.classList.add('show');
+    installBtn.classList.remove('hidden');
+    laterBtn.classList.remove('hidden');
+    skipBtn.classList.remove('hidden');
+  } else if (state === 'downloading') {
+    pill.textContent = 'Downloading';
+    pill.className = 'upd-pill';
+    sub.textContent = 'Pixlore will reload when the update is ready.';
+    progress.classList.add('show');
+    notes.classList.add('show');
+    mainActions.style.display = 'none';
+    secActions.style.display = 'none';
+  } else if (state === 'error') {
+    pill.textContent = 'Check failed';
+    pill.className = 'upd-pill err';
+    sub.textContent = 'Unable to reach the update server.';
+    errText.textContent = payload || 'The update feed did not respond. Check your internet connection or the feed URL, then try again.';
+    errBox.classList.add('show');
+  } else {
+    pill.textContent = 'Up to date';
+    pill.className = 'upd-pill ok';
+    sub.textContent = 'Pixlore is running the latest version.';
+    latestNum.innerHTML = `v${installedVer.name} <small>Build ${installedVer.code}</small>`;
+    uptodate.classList.add('show');
+  }
 }
 function showUpdateModal(info) {
   pendingUpdate = info;
   setUpdateBadge(true);
+  renderUpdateViewState('available', info);
   $('updateVersionLine').textContent = `v${installedVer.name} → v${info.versionName}`;
   $('updateNotes').textContent = info.notes || 'Bug fixes and improvements.';
   $('updateProgressWrap').classList.add('hidden');
@@ -3478,10 +3750,15 @@ window.__onUpdateProgress = (pct, downloaded, total) => {
   $('updateProgressWrap').classList.remove('hidden');
   const safePct = pct < 0 ? 50 : Math.max(0, Math.min(100, pct));
   $('updateProgressFill').style.width = `${safePct}%`;
-  if (total > 1 && downloaded >= 0) {
-    $('updateProgressText').textContent = `Downloading update… ${safePct}% (${(downloaded / 1048576).toFixed(2)} / ${(total / 1048576).toFixed(2)} MB)`;
-  } else {
-    $('updateProgressText').textContent = `Downloading update… ${safePct}%`;
+  const txt = (total > 1 && downloaded >= 0)
+    ? `Downloading update… ${safePct}% (${(downloaded / 1048576).toFixed(2)} / ${(total / 1048576).toFixed(2)} MB)`
+    : `Downloading update… ${safePct}%`;
+  $('updateProgressText').textContent = txt;
+  if ($('updProgress')) {
+    $('updProgress').classList.add('show');
+    $('updBarFill').style.width = `${safePct}%`;
+    $('updProgressPct').textContent = `${Math.floor(safePct)}%`;
+    $('updProgressLabel').textContent = safePct >= 100 ? 'Installing update…' : 'Downloading update…';
   }
 };
 window.__onUpdateStatus = (kind, msg) => {
@@ -3491,25 +3768,44 @@ window.__onUpdateStatus = (kind, msg) => {
     $('updateModalErr').textContent = msg;
     $('updateModalErr').classList.remove('hidden');
     $('updateNowBtn').disabled = false; $('updateNowBtn').textContent = 'Retry Update';
+    renderUpdateViewState('error', msg);
+    showToast(msg);
   } else {
     $('updateModalStatus').textContent = msg;
     $('updateModalStatus').classList.remove('hidden');
-    if (kind === 'ready') { $('updateNowBtn').disabled = false; $('updateNowBtn').textContent = 'Install Setup'; }
+    if (kind === 'ready') {
+      $('updateNowBtn').disabled = false; $('updateNowBtn').textContent = 'Install Setup';
+      if ($('updPill')) { $('updPill').textContent = 'Ready'; $('updPill').className = 'upd-pill ok'; }
+      showToast(msg);
+    }
   }
 };
 const IS_DESKTOP_APP = !!(window.chrome && window.chrome.webview);
+function withCacheBust(url) {
+  if (!url) return url;
+  if (/raw\.githubusercontent\.com/i.test(url)) {
+    return url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+  }
+  return url;
+}
 window.__onDesktopUpdateResult = (status, payload, silent) => {
   const statusEl = $('updateCheckMsg');
   setTopUpdateChecking(false);
   if (status === 'available' && payload) {
+    pendingUpdate = payload;
     setUpdateBadge(true);
+    renderUpdateViewState('available', payload);
+    const skipped = localStorage.getItem('pixlore_skip_version');
+    if (silent && skipped && skipped === payload.versionName) return;
     if (!silent) {
       statusEl.textContent = `Update found: v${payload.versionName}`;
       showToast(`Update available: v${payload.versionName}`);
     }
     showUpdateModal(payload);
   } else if (status === 'latest') {
+    pendingUpdate = null;
     setUpdateBadge(false);
+    renderUpdateViewState('uptodate');
     if (!silent) {
       const msg = `You are on the latest version (v${installedVer.name}).`;
       statusEl.textContent = msg;
@@ -3517,6 +3813,7 @@ window.__onDesktopUpdateResult = (status, payload, silent) => {
     }
   } else if (status === 'error') {
     setUpdateBadge(false);
+    renderUpdateViewState('error', payload);
     if (!silent) {
       const msg = `Could not check updates: ${payload}`;
       statusEl.textContent = msg;
@@ -3525,7 +3822,7 @@ window.__onDesktopUpdateResult = (status, payload, silent) => {
   }
 };
 async function checkForUpdates(silent = false) {
-  const feedUrl = normalizeUpdateFeedUrl(getUpdateUrl());
+  const feedUrl = withCacheBust(normalizeUpdateFeedUrl(getUpdateUrl()));
   const statusEl = $('updateCheckMsg');
   if (!silent) setTopUpdateChecking(true);
   if (IS_DESKTOP_APP) {
@@ -3535,6 +3832,7 @@ async function checkForUpdates(silent = false) {
   }
   if (!feedUrl) {
     setTopUpdateChecking(false);
+    renderUpdateViewState('error', 'Enter your GitHub repo (e.g. username/Pixlore) or update.json URL first.');
     if (!silent) {
       const msg = 'Enter your GitHub repo (e.g. username/Pixlore) or update.json URL first.';
       statusEl.textContent = msg;
@@ -3558,11 +3856,17 @@ async function checkForUpdates(silent = false) {
     const isNewer = (info.versionCode > installedVer.code) || (compareSemver(info.versionName, installedVer.name) > 0);
     setTopUpdateChecking(false);
     if (isNewer) {
+      pendingUpdate = info;
       setUpdateBadge(true);
+      renderUpdateViewState('available', info);
+      const skipped = localStorage.getItem('pixlore_skip_version');
+      if (silent && skipped && skipped === info.versionName) return;
       if (!silent) { statusEl.textContent = `Update found: v${info.versionName}`; showToast(`Update available: v${info.versionName}`); }
       showUpdateModal(info);
     } else {
+      pendingUpdate = null;
       setUpdateBadge(false);
+      renderUpdateViewState('uptodate');
       if (!silent) {
         const msg = `You are on the latest version (v${installedVer.name}).`;
         statusEl.textContent = msg;
@@ -3572,6 +3876,7 @@ async function checkForUpdates(silent = false) {
   } catch (err) {
     setTopUpdateChecking(false);
     setUpdateBadge(false);
+    renderUpdateViewState('error', err.message);
     if (!silent) {
       const msg = `Could not check updates: ${err.message}`;
       statusEl.textContent = msg;
@@ -3579,20 +3884,11 @@ async function checkForUpdates(silent = false) {
     }
   }
 }
-$('saveUpdateUrlBtn').onclick = () => {
-  const val = $('updateUrlInput').value.trim();
-  localStorage.setItem('pixlore_update_url', val);
-  $('updateCheckMsg').textContent = val ? 'Update feed URL saved. Checking…' : 'Update feed URL cleared.';
-  showToast(val ? 'Feed URL saved' : 'Feed URL cleared');
-  if (val || IS_DESKTOP_APP) checkForUpdates(false);
-};
-$('checkUpdateBtn').onclick = () => checkForUpdates(false);
-if ($('topUpdateBtn')) $('topUpdateBtn').onclick = () => checkForUpdates(false);
-$('updateLaterBtn').onclick = () => $('updateModal').classList.add('hidden');
-$('updateNowBtn').onclick = async () => {
+async function startUpdateInstall() {
   if (!pendingUpdate) return;
   $('updateModalErr').classList.add('hidden'); $('updateModalStatus').classList.add('hidden');
   $('updateNowBtn').disabled = true; $('updateNowBtn').textContent = 'Updating…';
+  renderUpdateViewState('downloading', pendingUpdate);
   if (IS_DESKTOP_APP) {
     window.__onUpdateProgress(5, 0, 0);
     window.chrome.webview.postMessage(JSON.stringify({ type: 'runUpdate', info: pendingUpdate }));
@@ -3605,7 +3901,7 @@ $('updateNowBtn').onclick = async () => {
     window.AndroidBridge.downloadAndInstallApk(pendingUpdate.apkUrl);
     return;
   }
-  const targetUrl = pendingUpdate.webUrl || pendingUpdate.apkUrl;
+  const targetUrl = withCacheBust(pendingUpdate.webUrl || pendingUpdate.apkUrl);
   if (!targetUrl) { window.__onUpdateStatus('error', 'No download URL found in this update.'); return; }
   try {
     window.__onUpdateProgress(35, 0, 0);
@@ -3620,7 +3916,35 @@ $('updateNowBtn').onclick = async () => {
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     window.__onUpdateStatus('ready', `Downloaded ${fileName}. Replace/open it to complete setup!`);
   } catch (err) { window.__onUpdateStatus('error', `Download failed: ${err.message}`); }
+}
+$('saveUpdateUrlBtn').onclick = () => {
+  const val = $('updateUrlInput').value.trim();
+  localStorage.setItem('pixlore_update_url', val);
+  $('updateCheckMsg').textContent = val ? 'Update feed URL saved. Checking…' : 'Update feed URL cleared.';
+  showToast(val ? 'Feed URL saved' : 'Feed URL cleared');
+  if (val || IS_DESKTOP_APP) checkForUpdates(false);
 };
+$('checkUpdateBtn').onclick = () => checkForUpdates(false);
+if ($('topUpdateBtn')) $('topUpdateBtn').onclick = () => checkForUpdates(false);
+if ($('updInstallBtn')) $('updInstallBtn').onclick = startUpdateInstall;
+if ($('updLaterBtn')) $('updLaterBtn').onclick = () => { showToast('Reminder snoozed until next launch'); };
+if ($('updSkipBtn')) $('updSkipBtn').onclick = () => {
+  if (pendingUpdate && pendingUpdate.versionName) {
+    localStorage.setItem('pixlore_skip_version', pendingUpdate.versionName);
+    showToast(`Skipped v${pendingUpdate.versionName}`);
+  }
+};
+if ($('autoCheckToggle')) $('autoCheckToggle').onchange = (e) => {
+  localStorage.setItem('pixlore_auto_check', e.target.checked ? '1' : '0');
+  showToast(e.target.checked ? 'Automatic checks enabled' : 'Automatic checks disabled');
+};
+if ($('updChannelSelect')) $('updChannelSelect').onchange = (e) => {
+  localStorage.setItem('pixlore_update_channel', e.target.value);
+  if ($('updChannelVal')) $('updChannelVal').textContent = e.target.value;
+  showToast(`Switched to ${e.target.value} channel`);
+};
+$('updateLaterBtn').onclick = () => $('updateModal').classList.add('hidden');
+$('updateNowBtn').onclick = startUpdateInstall;
 
 // ===== AUTH SYSTEM =====
 const AUTH_SESSION_KEY = 'pixlore_auth_session';
@@ -3767,8 +4091,8 @@ refreshKeyUI();
 refreshPromptUI();
 renderCredits();
 updateAuthUI();
-if (IS_DESKTOP_APP || getUpdateUrl()) {
-  setTimeout(() => checkForUpdates(true), 800);
+if ((IS_DESKTOP_APP || getUpdateUrl()) && localStorage.getItem('pixlore_auto_check') !== '0') {
+  setTimeout(() => checkForUpdates(true), 600);
 }
 </script>
 </body>

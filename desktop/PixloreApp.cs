@@ -349,11 +349,17 @@ namespace PixloreDesktop
             {
                 try
                 {
+                    string fetchFeed = feedUrl;
+                    if (fetchFeed.IndexOf("raw.githubusercontent.com", StringComparison.OrdinalIgnoreCase) >= 0 && fetchFeed.IndexOf("t=", StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        fetchFeed += (fetchFeed.Contains("?") ? "&" : "?") + "t=" + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                    }
                     using (WebClient wc = new WebClient())
                     {
                         wc.Encoding = Encoding.UTF8;
                         wc.Headers.Add("User-Agent", "Pixlore-Desktop");
-                        string body = wc.DownloadString(feedUrl);
+                        wc.Headers.Add("Cache-Control", "no-cache");
+                        string body = wc.DownloadString(fetchFeed);
                         Dictionary<string, object> data = json.Deserialize<Dictionary<string, object>>(body);
                         found = ParseUpdatePayload(data);
                     }
@@ -474,8 +480,14 @@ namespace PixloreDesktop
                 }
                 else if (!string.IsNullOrEmpty(webUrl) && webUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 {
-                    HttpWebRequest req = (HttpWebRequest)WebRequest.Create(webUrl);
+                    string fetchWeb = webUrl;
+                    if (fetchWeb.IndexOf("raw.githubusercontent.com", StringComparison.OrdinalIgnoreCase) >= 0 && fetchWeb.IndexOf("t=", StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        fetchWeb += (fetchWeb.Contains("?") ? "&" : "?") + "t=" + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                    }
+                    HttpWebRequest req = (HttpWebRequest)WebRequest.Create(fetchWeb);
                     req.UserAgent = "Pixlore-Desktop";
+                    req.Headers.Add("Cache-Control", "no-cache");
                     req.Timeout = 30000;
                     using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse())
                     using (Stream stream = resp.GetResponseStream())

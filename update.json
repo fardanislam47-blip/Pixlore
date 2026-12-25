@@ -1,7 +1,7 @@
 {
   "versionName": "1.3.0",
   "versionCode": 10,
-  "notes": "Redesigned API Keys page with status badge & toast feedback, plus a topbar Checking update button next to your profile.",
+  "notes": "Dedicated App Update page in sidebar with live progress & auto-check popup on launch.\nClean API Keys page focused on Gemini AI connection.\nTopbar Checking update button next to your profile.",
   "apkUrl": "",
   "webUrl": "https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/src/index.html"
 }
