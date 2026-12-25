@@ -1149,25 +1149,115 @@ body.light .card-err{color:#b91c1c}
 .history-actions{display:flex;gap:8px}
 
 /* API view */
-.api-wrap{max-width:640px;width:100%}
-.field-label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:14px 0 6px}
-.key-row{display:flex;gap:8px;flex-wrap:wrap}
-.key-row input,.api-card select,.api-card input[type=text]{
+.api-wrap{max-width:560px;width:100%}
+.api-card{
+  background:linear-gradient(180deg,var(--surface),#10141c);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:26px;
+  box-shadow:0 10px 40px rgba(0,0,0,.35);
+}
+body.light .api-card{background:var(--surface);box-shadow:0 8px 28px rgba(15,23,42,.08)}
+.api-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.api-card-head h2{margin:0;font-size:18px;font-weight:700}
+.api-card-head p{color:var(--muted);font-size:13px;margin:4px 0 0;line-height:1.5;max-width:340px}
+.api-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:600;
+  padding:6px 11px;border-radius:999px;
+  background:rgba(52,211,153,.1);color:#34d399;
+  border:1px solid rgba(52,211,153,.25);
+  white-space:nowrap;
+}
+.api-badge.off{background:var(--surface-2);color:var(--muted);border-color:var(--border)}
+.api-badge.amber{background:rgba(251,191,36,.1);color:#fbbf24;border-color:rgba(251,191,36,.25)}
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:16px 0 8px}
+.api-field{display:flex;gap:8px;flex-wrap:wrap}
+.api-field input,.api-card select,.api-card input[type=text],.api-card input[type=password]{
   width:100%;
   background:var(--bg);
   color:var(--ink);
   border:1px solid var(--border);
-  border-radius:11px;
-  padding:11px 12px;
-  font-size:13.5px;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:14px;
+  font-family:inherit;
   outline:none;
+  transition:border-color .2s,box-shadow .2s;
 }
-.key-row input{flex:1;min-width:180px}
-.key-row input:focus,.api-card select:focus,.api-card input[type=text]:focus{border-color:var(--accent-border)}
+.api-field input{flex:1;min-width:180px}
+.api-card input.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.02em}
+.api-field input:focus,.api-card select:focus,.api-card input[type=text]:focus,.api-card input[type=password]:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(255,122,47,.12);
+}
+.api-card select{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff7a2f' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:40px;
+  cursor:pointer;
+}
+.api-btn-sm{padding:12px 14px;border-radius:12px}
+.api-btn-primary{
+  width:100%;
+  margin-top:18px;
+  padding:14px;
+  font-size:15px;
+  font-weight:700;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  color:#1a0d03;
+  background:linear-gradient(135deg,#ff7a2f,#ffab5e);
+  box-shadow:0 8px 24px rgba(255,122,47,.3);
+  transition:transform .15s,box-shadow .2s,filter .2s;
+}
+.api-btn-primary:hover{filter:brightness(1.06);box-shadow:0 10px 28px rgba(255,122,47,.4)}
+.api-btn-primary:active{transform:scale(.98)}
+.api-btn-primary:disabled{opacity:.6;cursor:not-allowed}
+.api-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.api-btn-row .small-btn{text-align:center;border-radius:12px;padding:11px 14px}
+.api-btn-danger{color:#f87171!important;border-color:rgba(248,113,113,.3)!important;background:rgba(248,113,113,.1)!important}
+.api-btn-danger:hover{border-color:#f87171!important;background:rgba(248,113,113,.18)!important}
+.api-btn-accent{color:#ff7a2f!important}
+.api-btn-accent:hover{border-color:rgba(255,122,47,.4)!important;background:rgba(255,122,47,.12)!important}
+.api-divider{height:1px;background:var(--border);margin:24px 0 4px}
+.api-section-title{font-size:15px;font-weight:600;margin-top:18px}
+.api-meta{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:8px;
+  font-size:12px;color:var(--muted);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  padding:5px 10px;border-radius:8px;
+}
+.api-meta b{color:#ffab5e;font-weight:600}
+.api-hint{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.api-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px;line-height:1.6}
+.api-footer .ver{color:#ffab5e;font-weight:600}
 .btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn-row .small-btn{flex:1;text-align:center}
 .status-line{font-size:13.5px;display:flex;align-items:center;gap:8px;margin:8px 0}
 .muted{color:var(--muted);font-size:12.5px}
+.pix-toast{
+  position:fixed;bottom:24px;left:50%;z-index:90;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--surface);border:1px solid var(--border);color:var(--ink);
+  padding:12px 18px;border-radius:12px;font-size:13px;font-weight:500;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  display:flex;align-items:center;gap:8px;
+}
+.pix-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.pix-toast .dot{width:8px;height:8px;border-radius:50%;background:#ff7a2f}
+@keyframes pixSpin{to{transform:rotate(360deg)}}
+.pill-btn.is-checking svg{animation:pixSpin .9s linear infinite}
+@media(max-width:480px){
+  .api-card{padding:20px}
+  .api-btn-row{grid-template-columns:1fr}
+}
 
 /* ===== MODALS ===== */
 .modal-backdrop{
@@ -1476,6 +1566,12 @@ body.light .card-err{color:#b91c1c}
           <button id="menuLogoutBtn" class="menu-item danger" type="button">Log Out</button>
         </div>
       </div>
+
+      <button id="topUpdateBtn" class="pill-btn" type="button" title="Check for updates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span id="topUpdateText">Checking update</span>
+        <span id="updateDotTop" class="dot hidden"></span>
+      </button>
     </div>
   </header>
 
@@ -1702,18 +1798,22 @@ body.light .card-err{color:#b91c1c}
   <section id="viewApi" class="hidden">
     <div class="api-wrap">
       <div class="card api-card">
-        <h2 style="margin:0 0 6px;font-size:20px">Connect Gemini AI</h2>
-        <p class="muted" style="margin:0 0 12px">Enter your Google Gemini API key. It is verified directly with Google and stored only on this device.</p>
-        <p class="status-line">
-          Status: <strong id="apiStatusText">Not connected</strong>
-          <span id="apiDot2" class="dot dot-red"></span>
-        </p>
+        <div class="api-card-head">
+          <div>
+            <h2>Connect Gemini AI</h2>
+            <p>Enter your Google Gemini API key. It is verified directly with Google and stored only on this device.</p>
+          </div>
+          <span class="api-badge off" id="apiStatusBadge">
+            <span id="apiDot2" class="dot dot-red"></span>
+            <span id="apiStatusText">Not connected</span>
+          </span>
+        </div>
 
         <label for="apiKeyInput" class="field-label">Gemini API Key</label>
-        <div class="key-row">
-          <input type="text" id="apiKeyInput" placeholder="Paste your Gemini API key here (AIza...)" autocomplete="off" spellcheck="false" autocapitalize="off">
-          <button id="pasteKeyBtn" class="small-btn" type="button">Paste</button>
-          <button id="showKeyBtn" class="small-btn" type="button">Hide</button>
+        <div class="api-field">
+          <input type="password" id="apiKeyInput" class="mono" placeholder="Paste your Gemini API key here (AIza...)" autocomplete="off" spellcheck="false" autocapitalize="off">
+          <button id="pasteKeyBtn" class="small-btn api-btn-sm" type="button">Paste</button>
+          <button id="showKeyBtn" class="small-btn api-btn-sm" type="button">Show</button>
         </div>
 
         <label for="modelSelect" class="field-label">Gemini Model</label>
@@ -1724,25 +1824,33 @@ body.light .card-err{color:#b91c1c}
           <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Legacy)</option>
         </select>
 
-        <button id="saveKeyBtn" class="generate-btn" type="button" style="width:100%;margin-top:16px">Verify &amp; Save</button>
-        <div class="btn-row">
+        <button id="saveKeyBtn" class="api-btn-primary" type="button">Verify &amp; Save</button>
+        <div class="api-btn-row">
           <button id="saveOnlyBtn" class="small-btn" type="button">Save Key Without Test</button>
-          <button id="clearKeyBtn" class="small-btn danger" type="button">Remove Key</button>
+          <button id="clearKeyBtn" class="small-btn api-btn-danger" type="button">Remove Key</button>
         </div>
         <p id="apiMsg" class="status hidden" style="margin-top:12px"></p>
         <p id="apiErr" class="error hidden" role="alert" style="margin-top:12px"></p>
 
-        <hr style="border:none;border-top:1px solid var(--border);margin:24px 0 16px">
-        <h3 style="margin:0 0 4px;font-size:16px">App Updates</h3>
-        <p class="muted" id="updateCurrentInfo" style="margin:0 0 8px">Installed version: v1.1.0</p>
-        <label for="updateUrlInput" class="field-label">Update Feed URL (GitHub repo or update.json)</label>
+        <div class="api-divider"></div>
+
+        <div class="api-section-title">App Updates</div>
+        <div class="api-meta" id="updateCurrentInfo">Installed version <b>v1.3.0 (Build 10)</b></div>
+
+        <label for="updateUrlInput" class="field-label">Update Feed URL</label>
         <input type="text" id="updateUrlInput" placeholder="e.g. username/Pixlore or https://.../update.json" autocomplete="off">
-        <div class="btn-row">
-          <button id="saveUpdateUrlBtn" class="small-btn" type="button">Save Feed URL</button>
-          <button id="checkUpdateBtn" class="small-btn" type="button">Check for Updates</button>
+        <p class="api-hint">Use a GitHub repo (username/repo) or a direct link to an update.json file.</p>
+
+        <div class="api-btn-row">
+          <button id="saveUpdateUrlBtn" class="small-btn api-btn-accent" type="button">Save Feed URL</button>
+          <button id="checkUpdateBtn" class="small-btn api-btn-accent" type="button">Check for Updates</button>
         </div>
         <p id="updateCheckMsg" class="muted" style="margin:10px 0 0"></p>
-        <p class="muted" id="apiVersionInfo" style="margin:14px 0 0"></p>
+        <p class="muted" id="apiVersionInfo" style="margin:10px 0 0"></p>
+      </div>
+
+      <div class="api-footer">
+        <span class="ver" id="apiFooterVer">Pixlore v1.3.0</span> &middot; No key is saved in the code. Your key is sent only to Google Gemini API.
       </div>
     </div>
   </section>
@@ -1874,9 +1982,11 @@ body.light .card-err{color:#b91c1c}
   </div>
 </div>
 
+<div class="pix-toast" id="pixToast"><span class="dot"></span><span id="pixToastText"></span></div>
+
 <script>
-const APP_VERSION = '1.2.0';
-const APP_VERSION_CODE = 9;
+const APP_VERSION = '1.3.0';
+const APP_VERSION_CODE = 10;
 const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/update.json';
 const $ = id => document.getElementById(id);
 
@@ -2248,7 +2358,8 @@ function getInstalledVersion() {
 const installedVer = getInstalledVersion();
 $('appVersionBadge').textContent = `v${installedVer.name}`;
 $('apiVersionInfo').textContent = `Pixlore v${installedVer.name} • No key is saved in the code. Your key is sent only to Google Gemini API.`;
-$('updateCurrentInfo').textContent = `Installed version: v${installedVer.name} (Build ${installedVer.code})`;
+$('updateCurrentInfo').innerHTML = `Installed version <b>v${installedVer.name} (Build ${installedVer.code})</b>`;
+if ($('apiFooterVer')) $('apiFooterVer').textContent = `Pixlore v${installedVer.name}`;
 
 $('brandLogo').addEventListener('error', () => {
   $('brandLogoWrap').textContent = 'P';
@@ -2273,6 +2384,11 @@ function refreshKeyUI() {
     if (d) { d.className = 'dot ' + statusClass; d.title = label; }
   });
   $('apiStatusText').textContent = label;
+  const badge = $('apiStatusBadge');
+  if (badge) {
+    badge.classList.toggle('off', !hasKey);
+    badge.classList.toggle('amber', hasKey && !keyVerified);
+  }
   $('modelSelect').value = getModel();
 }
 
@@ -2385,6 +2501,8 @@ function switchView(name) {
   if (name === 'templates') renderTemplates();
   if (name === 'api') {
     $('apiKeyInput').value = getKey();
+    $('apiKeyInput').type = 'password';
+    $('showKeyBtn').textContent = 'Show';
     $('updateUrlInput').value = getUpdateUrl();
     $('apiMsg').classList.add('hidden');
     $('apiErr').classList.add('hidden');
@@ -3300,6 +3418,24 @@ function compareSemver(a, b) {
   }
   return 0;
 }
+let pixToastTimer;
+function showToast(msg) {
+  const t = $('pixToast');
+  const txt = $('pixToastText');
+  if (!t || !txt) return;
+  txt.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(pixToastTimer);
+  pixToastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+function setTopUpdateChecking(isChecking) {
+  const btn = $('topUpdateBtn');
+  const txt = $('topUpdateText');
+  if (!btn || !txt) return;
+  btn.classList.toggle('is-checking', !!isChecking);
+  btn.disabled = !!isChecking;
+  if (isChecking) txt.textContent = 'Checking…';
+}
 function setUpdateBadge(hasUpdate) {
   const pill = $('versionStatusPill');
   if (hasUpdate) {
@@ -3308,6 +3444,20 @@ function setUpdateBadge(hasUpdate) {
   } else {
     pill.textContent = 'Up to date';
     pill.classList.remove('amber');
+  }
+  const topBtn = $('topUpdateBtn');
+  const topTxt = $('topUpdateText');
+  const topDot = $('updateDotTop');
+  if (topBtn && topTxt && topDot) {
+    topBtn.classList.remove('is-checking');
+    topBtn.disabled = false;
+    if (hasUpdate) {
+      topTxt.textContent = 'Update ready';
+      topDot.className = 'dot dot-amber';
+    } else {
+      topTxt.textContent = 'Checking update';
+      topDot.className = 'dot hidden';
+    }
   }
 }
 function showUpdateModal(info) {
@@ -3350,30 +3500,49 @@ window.__onUpdateStatus = (kind, msg) => {
 const IS_DESKTOP_APP = !!(window.chrome && window.chrome.webview);
 window.__onDesktopUpdateResult = (status, payload, silent) => {
   const statusEl = $('updateCheckMsg');
+  setTopUpdateChecking(false);
   if (status === 'available' && payload) {
     setUpdateBadge(true);
-    if (!silent) statusEl.textContent = `Update found: v${payload.versionName}`;
+    if (!silent) {
+      statusEl.textContent = `Update found: v${payload.versionName}`;
+      showToast(`Update available: v${payload.versionName}`);
+    }
     showUpdateModal(payload);
   } else if (status === 'latest') {
     setUpdateBadge(false);
-    if (!silent) statusEl.textContent = `You are on the latest version (v${installedVer.name}).`;
-  } else if (status === 'error' && !silent) {
-    statusEl.textContent = `Could not check updates: ${payload}`;
+    if (!silent) {
+      const msg = `You are on the latest version (v${installedVer.name}).`;
+      statusEl.textContent = msg;
+      showToast(msg);
+    }
+  } else if (status === 'error') {
+    setUpdateBadge(false);
+    if (!silent) {
+      const msg = `Could not check updates: ${payload}`;
+      statusEl.textContent = msg;
+      showToast(msg);
+    }
   }
 };
 async function checkForUpdates(silent = false) {
   const feedUrl = normalizeUpdateFeedUrl(getUpdateUrl());
   const statusEl = $('updateCheckMsg');
+  if (!silent) setTopUpdateChecking(true);
   if (IS_DESKTOP_APP) {
-    if (!silent) statusEl.textContent = 'Checking for updates…';
+    if (!silent) { statusEl.textContent = 'Checking for updates…'; showToast('Checking for updates…'); }
     window.chrome.webview.postMessage(JSON.stringify({ type: 'checkUpdate', feedUrl, silent: !!silent }));
     return;
   }
   if (!feedUrl) {
-    if (!silent) statusEl.textContent = 'Enter your GitHub repo (e.g. username/Pixlore) or update.json URL first.';
+    setTopUpdateChecking(false);
+    if (!silent) {
+      const msg = 'Enter your GitHub repo (e.g. username/Pixlore) or update.json URL first.';
+      statusEl.textContent = msg;
+      showToast(msg);
+    }
     return;
   }
-  if (!silent) statusEl.textContent = 'Checking for updates…';
+  if (!silent) { statusEl.textContent = 'Checking for updates…'; showToast('Checking for updates…'); }
   try {
     const res = await apiHttp(feedUrl, { method: 'GET', timeoutMs: 10000 });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -3387,17 +3556,38 @@ async function checkForUpdates(silent = false) {
       info = { versionName: String(data.versionName || '1.0.0').replace(/^v/i, ''), versionCode: Number(data.versionCode || 0), notes: data.notes || 'Bug fixes and improvements.', apkUrl: data.apkUrl || '', webUrl: data.webUrl || '' };
     }
     const isNewer = (info.versionCode > installedVer.code) || (compareSemver(info.versionName, installedVer.name) > 0);
-    if (isNewer) { setUpdateBadge(true); if (!silent) statusEl.textContent = `Update found: v${info.versionName}`; showUpdateModal(info); }
-    else { setUpdateBadge(false); if (!silent) statusEl.textContent = `You are on the latest version (v${installedVer.name}).`; }
-  } catch (err) { if (!silent) statusEl.textContent = `Could not check updates: ${err.message}`; }
+    setTopUpdateChecking(false);
+    if (isNewer) {
+      setUpdateBadge(true);
+      if (!silent) { statusEl.textContent = `Update found: v${info.versionName}`; showToast(`Update available: v${info.versionName}`); }
+      showUpdateModal(info);
+    } else {
+      setUpdateBadge(false);
+      if (!silent) {
+        const msg = `You are on the latest version (v${installedVer.name}).`;
+        statusEl.textContent = msg;
+        showToast(msg);
+      }
+    }
+  } catch (err) {
+    setTopUpdateChecking(false);
+    setUpdateBadge(false);
+    if (!silent) {
+      const msg = `Could not check updates: ${err.message}`;
+      statusEl.textContent = msg;
+      showToast(msg);
+    }
+  }
 }
 $('saveUpdateUrlBtn').onclick = () => {
   const val = $('updateUrlInput').value.trim();
   localStorage.setItem('pixlore_update_url', val);
   $('updateCheckMsg').textContent = val ? 'Update feed URL saved. Checking…' : 'Update feed URL cleared.';
+  showToast(val ? 'Feed URL saved' : 'Feed URL cleared');
   if (val || IS_DESKTOP_APP) checkForUpdates(false);
 };
 $('checkUpdateBtn').onclick = () => checkForUpdates(false);
+if ($('topUpdateBtn')) $('topUpdateBtn').onclick = () => checkForUpdates(false);
 $('updateLaterBtn').onclick = () => $('updateModal').classList.add('hidden');
 $('updateNowBtn').onclick = async () => {
   if (!pendingUpdate) return;
