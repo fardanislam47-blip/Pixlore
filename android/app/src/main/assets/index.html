@@ -1261,105 +1261,170 @@ body.light .api-card{background:var(--surface);box-shadow:0 8px 28px rgba(15,23,
 }
 
 /* App Update view */
-.upd-wrap{max-width:620px;width:100%;display:grid;gap:16px}
+.upd-wrap{max-width:780px;width:100%;display:grid;gap:16px}
 .upd-card{
-  background:linear-gradient(180deg,var(--surface),#10141c);
+  background:var(--surface);
   border:1px solid var(--border);
   border-radius:18px;
   padding:24px;
-  box-shadow:0 16px 50px rgba(0,0,0,.35);
 }
-body.light .upd-card{background:var(--surface);box-shadow:0 8px 28px rgba(15,23,42,.08)}
-.upd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.upd-head h2{margin:0;font-size:17px;font-weight:700}
-.upd-head p{color:var(--muted);font-size:13px;margin:4px 0 0;line-height:1.5}
+body.light .upd-card{background:var(--surface)}
+.upd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.upd-head h2{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.upd-head p{color:var(--muted);font-size:13.5px;margin:4px 0 0;line-height:1.45}
 .upd-pill{
   display:inline-flex;align-items:center;gap:7px;
-  font-size:12px;font-weight:600;white-space:nowrap;
-  padding:6px 11px;border-radius:999px;
-  background:rgba(255,122,47,.12);color:#ffab5e;
-  border:1px solid rgba(255,122,47,.3);
+  font-size:12px;font-weight:700;white-space:nowrap;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(255,100,34,.12);color:#ff9b66;
+  border:1px solid rgba(255,100,34,.32);
 }
-.upd-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff7a2f;box-shadow:0 0 10px #ff7a2f}
-.upd-pill.ok{background:rgba(52,211,153,.1);color:#34d399;border-color:rgba(52,211,153,.28)}
-.upd-pill.ok::before{background:#34d399;box-shadow:0 0 10px #34d399}
-.upd-pill.err{background:rgba(248,113,113,.12);color:#f87171;border-color:rgba(248,113,113,.3)}
-.upd-pill.err::before{background:#f87171;box-shadow:0 0 10px #f87171}
+.upd-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.upd-pill.ok{background:rgba(34,197,94,.10);color:#34d399;border-color:rgba(34,197,94,.26)}
+.upd-pill.ok::before{background:#34d399}
+.upd-pill.err{background:rgba(248,113,113,.12);color:#f87171;border-color:rgba(248,113,113,.30)}
+.upd-pill.err::before{background:#f87171}
 .upd-hero{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:linear-gradient(135deg,rgba(255,122,47,.12),rgba(255,171,94,.03));
-  border:1px solid rgba(255,122,47,.22);
-  border-radius:14px;padding:18px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:16px;
 }
-.upd-hero .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.upd-hero .num{font-size:21px;font-weight:700;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.upd-hero .num small{font-size:12.5px;color:var(--muted);font-weight:500}
-.upd-arrow{color:#ff7a2f;font-size:20px;font-weight:700}
-.upd-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.upd-meta-item{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-.upd-meta-item .k{font-size:11px;color:var(--muted)}
-.upd-meta-item .v{font-size:13px;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upd-ver-box{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px 22px;
+  min-width:0;
+}
+.upd-ver-box.latest{
+  background:linear-gradient(125deg,#2d1d17 0%,#1a1615 70%);
+  border-color:rgba(255,100,34,.42);
+}
+body.light .upd-ver-box.latest{
+  background:linear-gradient(125deg,rgba(255,100,34,.12) 0%,rgba(255,100,34,.04) 100%);
+  border-color:rgba(255,100,34,.45);
+}
+.upd-ver-box .k{font-size:12.5px;color:var(--muted);font-weight:500}
+.upd-ver-box .num{
+  font-size:28px;
+  font-weight:800;
+  margin-top:6px;
+  line-height:1.1;
+  color:var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:-.5px;
+}
+.upd-ver-box.latest .num{color:var(--accent)}
+.upd-ver-box .build{font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:500}
+.upd-arrow{color:var(--muted);font-size:18px;font-weight:600;text-align:center;user-select:none}
 .upd-uptodate{
-  display:none;align-items:center;gap:12px;margin-top:14px;
-  background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);
-  border-radius:14px;padding:14px 16px;font-size:14px;
+  display:none;align-items:center;gap:14px;margin-top:18px;
+  background:rgba(16,60,46,.52);
+  border:1px solid rgba(52,211,153,.30);
+  border-radius:13px;padding:15px 18px;font-size:14px;color:var(--ink);
 }
+body.light .upd-uptodate{background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.35)}
 .upd-uptodate.show{display:flex}
-.upd-uptodate small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.upd-uptodate strong{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+.upd-uptodate small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .upd-check{
   width:28px;height:28px;border-radius:50%;flex-shrink:0;
-  background:#34d399;color:#052e16;display:grid;place-items:center;font-weight:800;
+  background:#2ee59d;color:#052e16;display:grid;place-items:center;font-weight:900;font-size:14px;
 }
 .upd-notes{
-  display:none;margin-top:14px;background:var(--bg);border:1px solid var(--border);
-  border-radius:14px;padding:16px;
+  display:none;margin-top:18px;
+  background:rgba(255,100,34,.08);
+  border:1px solid rgba(255,100,34,.28);
+  border-radius:13px;padding:16px 18px;
 }
 .upd-notes.show{display:block}
-.upd-notes h3{font-size:13px;font-weight:600;margin:0 0 10px}
-.upd-notes ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}
-.upd-notes li{font-size:13px;color:var(--ink-soft);line-height:1.5;padding-left:18px;position:relative}
-.upd-notes li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:2px;background:#ff7a2f}
-.upd-progress{margin-top:16px;display:none}
+.upd-notes h3{font-size:13.5px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+.upd-notes ul{list-style:none;display:grid;gap:7px;margin:0;padding:0}
+.upd-notes li{font-size:13px;color:var(--ink-soft);line-height:1.45;padding-left:16px;position:relative}
+.upd-notes li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.upd-progress{margin-top:18px;display:none}
 .upd-progress.show{display:block}
-.upd-progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.upd-progress-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px;font-weight:600}
 .upd-bar{height:8px;background:var(--bg);border:1px solid var(--border);border-radius:999px;overflow:hidden}
 .upd-bar-fill{
   height:100%;width:0%;border-radius:999px;
-  background:linear-gradient(90deg,#ff7a2f,#ffab5e);
-  box-shadow:0 0 14px rgba(255,122,47,.45);
-  transition:width .3s ease;
+  background:linear-gradient(90deg,var(--accent),#ff9463);
+  transition:width .25s ease;
 }
 .upd-error-box{
-  display:none;margin-top:14px;background:rgba(248,113,113,.1);
-  border:1px solid rgba(248,113,113,.3);color:#fca5a5;
-  border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;
+  display:none;margin-top:18px;background:rgba(248,113,113,.10);
+  border:1px solid rgba(248,113,113,.32);color:#fca5a5;
+  border-radius:13px;padding:14px 16px;font-size:13px;line-height:1.5;
 }
 body.light .upd-error-box{color:#b91c1c}
 .upd-error-box.show{display:block}
-.upd-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.upd-btn-row .small-btn,.upd-btn-row .api-btn-primary{margin-top:0;padding:12px 14px;font-size:13.5px;border-radius:12px;text-align:center}
-.upd-toggle-row{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:14px 0;border-top:1px solid var(--border);margin-top:18px;
+.upd-actions-bar{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
 }
-.upd-toggle-row .t{font-size:14px;font-weight:600}
-.upd-toggle-row .d{font-size:12px;color:var(--muted);margin-top:3px}
-.upd-card select,.upd-card input[type=text]{
-  width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--border);
-  border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit;outline:none;
+.upd-btn-primary{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:11px 20px;
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .15s ease,transform .12s ease;
 }
-.upd-card input[type=text]:focus,.upd-card select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,122,47,.12)}
-.upd-card select{
-  appearance:none;cursor:pointer;padding-right:40px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff7a2f' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center;
+.upd-btn-primary:hover{background:var(--accent-hi)}
+.upd-btn-primary:active{transform:scale(.98)}
+.upd-btn-primary:disabled{opacity:.55;cursor:not-allowed}
+.upd-btn-secondary{
+  background:var(--surface-2);
+  color:var(--ink-soft);
+  border:1px solid var(--border-hi);
+  border-radius:10px;
+  padding:11px 16px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s ease;
 }
-.upd-field{display:flex;gap:8px}
-.upd-field input{flex:1}
-@media(max-width:520px){
-  .upd-card{padding:20px}
-  .upd-meta-grid,.upd-btn-row{grid-template-columns:1fr}
-  .upd-hero{flex-direction:column;align-items:flex-start}
+.upd-btn-secondary:hover{background:var(--surface-hover)}
+.upd-auto-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+.upd-auto-card .t{font-size:15px;font-weight:700;color:var(--ink)}
+.upd-auto-card .d{font-size:13px;color:var(--muted);margin-top:3px}
+.upd-switch{position:relative;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.upd-switch input{position:absolute;opacity:0;width:0;height:0}
+.upd-switch .slider{
+  width:46px;height:26px;border-radius:999px;
+  background:#3a3836;position:relative;transition:background .18s ease;
+}
+.upd-switch .slider::after{
+  content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;
+  border-radius:50%;background:#fff;transition:transform .18s ease;
+  box-shadow:0 1px 4px rgba(0,0,0,.35);
+}
+.upd-switch input:checked + .slider{background:var(--accent)}
+.upd-switch input:checked + .slider::after{transform:translateX(20px)}
+body.light .upd-switch .slider{background:#d4d4d8}
+@media(max-width:600px){
+  .upd-card,.upd-auto-card{padding:18px}
+  .upd-hero{grid-template-columns:1fr;gap:10px}
+  .upd-arrow{transform:rotate(90deg)}
+  .upd-actions-bar{justify-content:stretch}
+  .upd-actions-bar button{flex:1}
 }
 
 /* ===== MODALS ===== */
@@ -1950,38 +2015,34 @@ body.light .upd-error-box{color:#b91c1c}
   <!-- ===== VIEW: APP UPDATE ===== -->
   <section id="viewUpdate" class="hidden">
     <div class="upd-wrap">
-      <div class="card upd-card">
+      <div class="upd-card">
         <div class="upd-head">
           <div>
-            <h2>Pixlore Version</h2>
-            <p id="updSub">Checking your installed version against the update feed.</p>
+            <h2>Pixlore version</h2>
+            <p id="updSub">Pixlore is running the latest version.</p>
           </div>
           <span class="upd-pill ok" id="updPill">Up to date</span>
         </div>
 
         <div class="upd-hero">
-          <div>
+          <div class="upd-ver-box">
             <div class="k">Installed</div>
-            <div class="num" id="updInstalledNum">v1.3.0 <small>Build 10</small></div>
+            <div class="num" id="updInstalledNum">v1.3.2</div>
+            <div class="build" id="updInstalledBuild">Build 12</div>
           </div>
           <div class="upd-arrow" id="updArrow">&rarr;</div>
-          <div>
+          <div class="upd-ver-box latest">
             <div class="k">Latest</div>
-            <div class="num" id="updLatestNum">v1.3.0 <small>Build 10</small></div>
+            <div class="num" id="updLatestNum">v1.3.2</div>
+            <div class="build" id="updLatestBuild">Build 12</div>
           </div>
-        </div>
-
-        <div class="upd-meta-grid">
-          <div class="upd-meta-item"><div class="k">Last checked</div><div class="v" id="updLastChecked">Just now</div></div>
-          <div class="upd-meta-item"><div class="k">Channel</div><div class="v" id="updChannelVal">Stable</div></div>
-          <div class="upd-meta-item"><div class="k">Source</div><div class="v" id="updSourceVal">GitHub Feed</div></div>
         </div>
 
         <div class="upd-uptodate show" id="updUptodate">
           <div class="upd-check">&#10003;</div>
           <div>
-            You're on the latest version
-            <small id="updUpToDateSub">Pixlore v1.3.0 is up to date.</small>
+            <strong>You're on the latest version</strong>
+            <small id="updUpToDateSub">Pixlore v1.3.2 is up to date.</small>
           </div>
         </div>
 
@@ -1991,51 +2052,33 @@ body.light .upd-error-box{color:#b91c1c}
         </div>
 
         <div class="upd-progress" id="updProgress">
-          <div class="upd-progress-top"><span id="updProgressLabel">Downloading update…</span><span id="updProgressPct">0%</span></div>
+          <div class="upd-progress-top"><span id="updProgressLabel">Downloading update&hellip;</span><span id="updProgressPct">0%</span></div>
           <div class="upd-bar"><div class="upd-bar-fill" id="updBarFill"></div></div>
         </div>
 
         <div class="upd-error-box" id="updErrorBox">
           <strong>Could not check for updates.</strong><br>
-          <span id="updErrorText">The update feed did not respond. Check your internet connection or the feed URL, then try again.</span>
+          <span id="updErrorText">The update feed did not respond. Check your internet connection, then try again.</span>
         </div>
 
-        <div class="upd-btn-row" id="updMainActions">
-          <button class="api-btn-primary hidden" id="updInstallBtn" type="button">Download &amp; Install</button>
-          <button class="small-btn hidden" id="updLaterBtn" type="button">Remind Me Later</button>
+        <div class="upd-actions-bar" id="updActionsBar">
+          <button class="upd-btn-secondary hidden" id="updSkipBtn" type="button">Skip version</button>
+          <button class="upd-btn-secondary hidden" id="updLaterBtn" type="button">Later</button>
+          <button class="upd-btn-primary hidden" id="updInstallBtn" type="button">Update Now</button>
+          <button class="upd-btn-primary" id="checkUpdateBtn" type="button">Check for updates</button>
         </div>
-        <div class="upd-btn-row" id="updSecondaryActions">
-          <button class="small-btn api-btn-accent" id="checkUpdateBtn" type="button">Check for Updates</button>
-          <button class="small-btn hidden" id="updSkipBtn" type="button">Skip This Version</button>
-        </div>
-        <p id="updateCheckMsg" class="muted" style="margin:10px 0 0"></p>
-
-        <div class="upd-toggle-row">
-          <div>
-            <div class="t">Automatic update checks</div>
-            <div class="d">Check for new versions every time Pixlore opens.</div>
-          </div>
-          <label class="switch" aria-label="Automatic update checks">
-            <input type="checkbox" id="autoCheckToggle" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <label for="updChannelSelect" class="field-label">Update channel</label>
-        <select id="updChannelSelect">
-          <option value="Stable" selected>Stable</option>
-          <option value="Beta">Beta (early access)</option>
-        </select>
-
-        <label for="updateUrlInput" class="field-label">Update feed URL</label>
-        <div class="upd-field">
-          <input id="updateUrlInput" type="text" placeholder="e.g. username/Pixlore or https://.../update.json" autocomplete="off">
-          <button class="small-btn api-btn-sm" id="saveUpdateUrlBtn" type="button">Save</button>
-        </div>
+        <p id="updateCheckMsg" class="muted hidden" style="margin:8px 0 0;text-align:right"></p>
       </div>
 
-      <div class="api-footer">
-        <span class="ver" id="updFooterVer">Pixlore v1.3.0</span> &middot; Updates are downloaded from the feed you set above.
+      <div class="upd-auto-card">
+        <div>
+          <div class="t">Automatic update checks</div>
+          <div class="d">Check for new versions every time Pixlore opens.</div>
+        </div>
+        <label class="upd-switch" aria-label="Automatic update checks">
+          <input type="checkbox" id="autoCheckToggle" checked>
+          <span class="slider"></span>
+        </label>
       </div>
     </div>
   </section>
@@ -2170,8 +2213,8 @@ body.light .upd-error-box{color:#b91c1c}
 <div class="pix-toast" id="pixToast"><span class="dot"></span><span id="pixToastText"></span></div>
 
 <script>
-const APP_VERSION = '1.3.1';
-const APP_VERSION_CODE = 11;
+const APP_VERSION = '1.3.2';
+const APP_VERSION_CODE = 12;
 const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/update.json';
 const $ = id => document.getElementById(id);
 
@@ -2543,9 +2586,10 @@ function getInstalledVersion() {
 const installedVer = getInstalledVersion();
 $('appVersionBadge').textContent = `v${installedVer.name}`;
 if ($('apiFooterVer')) $('apiFooterVer').textContent = `Pixlore v${installedVer.name}`;
-if ($('updFooterVer')) $('updFooterVer').textContent = `Pixlore v${installedVer.name}`;
-if ($('updInstalledNum')) $('updInstalledNum').innerHTML = `v${installedVer.name} <small>Build ${installedVer.code}</small>`;
-if ($('updLatestNum')) $('updLatestNum').innerHTML = `v${installedVer.name} <small>Build ${installedVer.code}</small>`;
+if ($('updInstalledNum')) $('updInstalledNum').textContent = `v${installedVer.name}`;
+if ($('updInstalledBuild')) $('updInstalledBuild').textContent = `Build ${installedVer.code}`;
+if ($('updLatestNum')) $('updLatestNum').textContent = `v${installedVer.name}`;
+if ($('updLatestBuild')) $('updLatestBuild').textContent = `Build ${installedVer.code}`;
 if ($('updUpToDateSub')) $('updUpToDateSub').textContent = `Pixlore v${installedVer.name} is up to date.`;
 
 $('brandLogo').addEventListener('error', () => {
@@ -2696,13 +2740,8 @@ function switchView(name) {
     refreshKeyUI();
   }
   if (name === 'update') {
-    $('updateUrlInput').value = getUpdateUrl();
+    if ($('updateUrlInput')) $('updateUrlInput').value = getUpdateUrl();
     if ($('autoCheckToggle')) $('autoCheckToggle').checked = localStorage.getItem('pixlore_auto_check') !== '0';
-    if ($('updChannelSelect')) {
-      const ch = localStorage.getItem('pixlore_update_channel') || 'Stable';
-      $('updChannelSelect').value = ch;
-      if ($('updChannelVal')) $('updChannelVal').textContent = ch;
-    }
     if (pendingUpdate) renderUpdateViewState('available', pendingUpdate);
     else renderUpdateViewState('uptodate');
   }
@@ -3667,6 +3706,7 @@ function renderUpdateViewState(state, payload) {
   const pill = $('updPill');
   const sub = $('updSub');
   const latestNum = $('updLatestNum');
+  const latestBuild = $('updLatestBuild');
   const uptodate = $('updUptodate');
   const notes = $('updNotes');
   const notesTitle = $('updNotesTitle');
@@ -3677,8 +3717,8 @@ function renderUpdateViewState(state, payload) {
   const installBtn = $('updInstallBtn');
   const laterBtn = $('updLaterBtn');
   const skipBtn = $('updSkipBtn');
-  const mainActions = $('updMainActions');
-  const secActions = $('updSecondaryActions');
+  const checkBtn = $('checkUpdateBtn');
+  const actionsBar = $('updActionsBar');
 
   uptodate.classList.remove('show');
   notes.classList.remove('show');
@@ -3687,15 +3727,23 @@ function renderUpdateViewState(state, payload) {
   installBtn.classList.add('hidden');
   laterBtn.classList.add('hidden');
   skipBtn.classList.add('hidden');
-  mainActions.style.display = 'grid';
-  secActions.style.display = 'grid';
-  if ($('updLastChecked')) $('updLastChecked').textContent = 'Just now';
+  checkBtn.classList.remove('hidden');
+  checkBtn.disabled = false;
+  checkBtn.textContent = 'Check for updates';
+  if (actionsBar) actionsBar.style.display = 'flex';
 
-  if (state === 'available' && payload) {
+  if (state === 'checking') {
+    pill.textContent = 'Checking…';
+    pill.className = 'upd-pill';
+    sub.textContent = 'Checking for a newer version of Pixlore…';
+    checkBtn.disabled = true;
+    checkBtn.textContent = 'Checking…';
+  } else if (state === 'available' && payload) {
     pill.textContent = 'Update available';
     pill.className = 'upd-pill';
-    sub.textContent = 'A new version is ready to install.';
-    latestNum.innerHTML = `v${payload.versionName} <small>Build ${payload.versionCode || installedVer.code}</small>`;
+    sub.textContent = `Pixlore v${payload.versionName} is ready to install.`;
+    latestNum.textContent = `v${payload.versionName}`;
+    if (latestBuild) latestBuild.textContent = payload.versionCode ? `Build ${payload.versionCode}` : 'New release';
     notesTitle.textContent = `What's new in v${payload.versionName}`;
     const rawNotes = String(payload.notes || 'Bug fixes and improvements.');
     notesList.innerHTML = '';
@@ -3708,25 +3756,27 @@ function renderUpdateViewState(state, payload) {
     installBtn.classList.remove('hidden');
     laterBtn.classList.remove('hidden');
     skipBtn.classList.remove('hidden');
+    checkBtn.classList.add('hidden');
   } else if (state === 'downloading') {
     pill.textContent = 'Downloading';
     pill.className = 'upd-pill';
     sub.textContent = 'Pixlore will reload when the update is ready.';
     progress.classList.add('show');
     notes.classList.add('show');
-    mainActions.style.display = 'none';
-    secActions.style.display = 'none';
+    if (actionsBar) actionsBar.style.display = 'none';
   } else if (state === 'error') {
     pill.textContent = 'Check failed';
     pill.className = 'upd-pill err';
     sub.textContent = 'Unable to reach the update server.';
-    errText.textContent = payload || 'The update feed did not respond. Check your internet connection or the feed URL, then try again.';
+    errText.textContent = payload || 'The update feed did not respond. Check your internet connection, then try again.';
     errBox.classList.add('show');
   } else {
     pill.textContent = 'Up to date';
     pill.className = 'upd-pill ok';
     sub.textContent = 'Pixlore is running the latest version.';
-    latestNum.innerHTML = `v${installedVer.name} <small>Build ${installedVer.code}</small>`;
+    latestNum.textContent = `v${installedVer.name}`;
+    if (latestBuild) latestBuild.textContent = `Build ${installedVer.code}`;
+    if ($('updUpToDateSub')) $('updUpToDateSub').textContent = `Pixlore v${installedVer.name} is up to date.`;
     uptodate.classList.add('show');
   }
 }
@@ -3916,32 +3966,37 @@ async function startUpdateInstall() {
     window.__onUpdateStatus('ready', `Downloaded ${fileName}. Replace/open it to complete setup!`);
   } catch (err) { window.__onUpdateStatus('error', `Download failed: ${err.message}`); }
 }
-$('saveUpdateUrlBtn').onclick = () => {
-  const val = $('updateUrlInput').value.trim();
+if ($('saveUpdateUrlBtn')) $('saveUpdateUrlBtn').onclick = () => {
+  const val = $('updateUrlInput') ? $('updateUrlInput').value.trim() : '';
   localStorage.setItem('pixlore_update_url', val);
   $('updateCheckMsg').textContent = val ? 'Update feed URL saved. Checking…' : 'Update feed URL cleared.';
   showToast(val ? 'Feed URL saved' : 'Feed URL cleared');
   if (val || IS_DESKTOP_APP) checkForUpdates(false);
 };
-$('checkUpdateBtn').onclick = () => checkForUpdates(false);
+$('checkUpdateBtn').onclick = () => {
+  renderUpdateViewState('checking');
+  checkForUpdates(false);
+};
 if ($('topUpdateBtn')) $('topUpdateBtn').onclick = () => checkForUpdates(false);
 if ($('updInstallBtn')) $('updInstallBtn').onclick = startUpdateInstall;
-if ($('updLaterBtn')) $('updLaterBtn').onclick = () => { showToast('Reminder snoozed until next launch'); };
+if ($('updLaterBtn')) $('updLaterBtn').onclick = () => {
+  renderUpdateViewState('uptodate');
+  showToast('Reminder snoozed until next launch');
+};
 if ($('updSkipBtn')) $('updSkipBtn').onclick = () => {
   if (pendingUpdate && pendingUpdate.versionName) {
     localStorage.setItem('pixlore_skip_version', pendingUpdate.versionName);
+    renderUpdateViewState('uptodate');
     showToast(`Skipped v${pendingUpdate.versionName}`);
   }
 };
-if ($('autoCheckToggle')) $('autoCheckToggle').onchange = (e) => {
-  localStorage.setItem('pixlore_auto_check', e.target.checked ? '1' : '0');
-  showToast(e.target.checked ? 'Automatic checks enabled' : 'Automatic checks disabled');
-};
-if ($('updChannelSelect')) $('updChannelSelect').onchange = (e) => {
-  localStorage.setItem('pixlore_update_channel', e.target.value);
-  if ($('updChannelVal')) $('updChannelVal').textContent = e.target.value;
-  showToast(`Switched to ${e.target.value} channel`);
-};
+if ($('autoCheckToggle')) {
+  $('autoCheckToggle').checked = localStorage.getItem('pixlore_auto_check') !== '0';
+  $('autoCheckToggle').onchange = (e) => {
+    localStorage.setItem('pixlore_auto_check', e.target.checked ? '1' : '0');
+    showToast(e.target.checked ? 'Automatic checks enabled' : 'Automatic checks disabled');
+  };
+}
 $('updateLaterBtn').onclick = () => $('updateModal').classList.add('hidden');
 $('updateNowBtn').onclick = startUpdateInstall;
 
