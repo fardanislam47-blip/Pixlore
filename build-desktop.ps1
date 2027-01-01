@@ -21,7 +21,7 @@ $updateManifest = @{
     versionCode = $vCode
     notes = $Notes
     apkUrl = ""
-    webUrl = ""
+    webUrl = "https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/src/index.html"
 } | ConvertTo-Json
 [System.IO.File]::WriteAllText((Join-Path $root "update.json"), $updateManifest, (New-Object System.Text.UTF8Encoding($false)))
 
