@@ -1,7 +1,7 @@
 # Pixlore — Project Summary
 
 ## Overview
-**Pixlore** (`v1.1.0`, `versionCode: 7`) is a cross-platform stock metadata generator powered by Google Gemini AI. A single shared web app (`src/index.html`) powers both a standalone **Windows Desktop Application** (`Pixlore.exe`, C# WinForms + Microsoft Edge WebView2) and an **Android WebView APK** (`com.pixlore.app`).
+**Pixlore** (`v1.3.1`, `versionCode: 11`) is a cross-platform stock metadata generator powered by Google Gemini AI. A single shared web app (`src/index.html`) powers both a standalone **Windows Desktop Application** (`Pixlore.exe`, C# WinForms + Microsoft Edge WebView2) and an **Android WebView APK** (`com.pixlore.app`).
 
 ## Tech Stack
 - **Core UI & Logic:** Single-file HTML5, CSS3 (liquid-glass dark & light themes), Vanilla JavaScript (ES6+)
@@ -71,7 +71,7 @@ Pixlore/
 - Users paste their **Google Gemini API Key** inside the app's **Connect AI** screen. It is stored locally in `localStorage` (`pixlore_gemini_key`, inside `%LocalAppData%\Pixlore\UserData` on Windows).
 - Optional OAuth placeholders (`AUTH_CONFIG.googleClientId`, `AUTH_CONFIG.facebookAppId`) live in `src/index.html` for future live Google/Facebook sign-in integration.
 
-## Current Features (`v1.1.0`)
+## Current Features (`v1.3.1`)
 - **6 Export Platforms:** General, Adobe Stock, Shutterstock, Freepik, Vecteezy, Pond5 (platform-specific CSV columns & keyword caps)
 - **Supported File Formats (Max 1000 files/batch):**
   - Images: `JPG`, `JPEG`, `PNG`, `WebP`
