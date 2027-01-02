@@ -1775,6 +1775,7 @@ body.light .upd-switch .slider{background:#d4d4d8}
           <div class="profile-menu-head">
             <div class="profile-menu-name" id="menuUserName">Guest</div>
             <div class="profile-menu-email" id="menuUserEmail">Preview Mode</div>
+            <div class="muted hidden" id="menuUserRole" style="margin-top:4px;font-size:11px;font-weight:700;color:#ffab5e;text-transform:uppercase;letter-spacing:.05em">Customer</div>
           </div>
           <button id="menuApiBtn" class="menu-item" type="button">API Keys &amp; Model</button>
           <button id="menuUpdateBtn" class="menu-item" type="button">Check for updates</button>
@@ -2254,6 +2255,7 @@ body.light .upd-switch .slider{background:#d4d4d8}
 
 <div class="pix-toast" id="pixToast"><span class="dot"></span><span id="pixToastText"></span></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const APP_VERSION = '1.3.4';
 const APP_VERSION_CODE = 14;
@@ -4042,18 +4044,38 @@ if ($('autoCheckToggle')) {
 $('updateLaterBtn').onclick = () => $('updateModal').classList.add('hidden');
 $('updateNowBtn').onclick = startUpdateInstall;
 
-// ===== AUTH SYSTEM =====
+// ===== AUTH SYSTEM (PHASE 1: SUPABASE + POSTGRESQL RLS) =====
 const AUTH_SESSION_KEY = 'pixlore_auth_session';
 const AUTH_USERS_KEY = 'pixlore_auth_users';
-const AUTH_CONFIG = { googleClientId: '', facebookAppId: '' };
+// Public Supabase client config ONLY (never put service_role key in client code!)
+const AUTH_CONFIG = {
+  supabaseUrl: '',
+  supabaseAnonKey: '',
+  facebookAppId: ''
+};
 let authMode = 'signin';
+let supabaseClient = null;
+let currentProfile = null;
+
+function isSupabaseConfigured() {
+  return !!(AUTH_CONFIG.supabaseUrl && AUTH_CONFIG.supabaseAnonKey && window.supabase && typeof window.supabase.createClient === 'function');
+}
 
 function getAuthUsers() { try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '{}') || {}; } catch (_) { return {}; } }
 function getCurrentUser() {
-  try { const u = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null'); return u && u.email ? u : null; }
-  catch (_) { return null; }
+  try {
+    const u = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null');
+    return u && u.email ? u : null;
+  } catch (_) { return null; }
 }
+function getCurrentUserRole() {
+  if (currentProfile && currentProfile.role) return currentProfile.role;
+  const u = getCurrentUser();
+  return (u && u.role) ? u.role : 'customer';
+}
+function isOwner() { return getCurrentUserRole() === 'owner'; }
 function isLoggedIn() { return !!getCurrentUser(); }
+
 async function hashPassword(password) {
   const enc = new TextEncoder().encode('pixlore:' + password);
   if (window.crypto && crypto.subtle) {
@@ -4063,25 +4085,92 @@ async function hashPassword(password) {
   let h = 0; for (let i = 0; i < password.length; i++) h = ((h << 5) - h + password.charCodeAt(i)) | 0;
   return String(h);
 }
+
+async function fetchOwnProfile(userId) {
+  if (!supabaseClient || !userId) return null;
+  try {
+    const { data, error } = await supabaseClient
+      .from('profiles')
+      .select('id, email, full_name, avatar_url, auth_provider, role, credits_balance, is_active')
+      .eq('id', userId)
+      .single();
+    if (error) return null;
+    return data;
+  } catch (_) { return null; }
+}
+
+async function syncSupabaseSession(session) {
+  if (!session || !session.user) {
+    currentProfile = null;
+    localStorage.removeItem(AUTH_SESSION_KEY);
+    updateAuthUI();
+    return;
+  }
+  const supaUser = session.user;
+  const profile = await fetchOwnProfile(supaUser.id);
+  currentProfile = profile;
+  const meta = supaUser.user_metadata || {};
+  const appMeta = supaUser.app_metadata || {};
+  const displayName = (profile && profile.full_name) || meta.full_name || meta.name || (supaUser.email || '').split('@')[0];
+  const role = (profile && profile.role) || 'customer';
+  localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
+    id: supaUser.id,
+    name: displayName,
+    email: supaUser.email,
+    provider: (profile && profile.auth_provider) || appMeta.provider || 'email',
+    role,
+    signedInAt: Date.now()
+  }));
+  updateAuthUI();
+}
+
+async function initSupabaseAuth() {
+  if (!isSupabaseConfigured()) return;
+  supabaseClient = window.supabase.createClient(AUTH_CONFIG.supabaseUrl, AUTH_CONFIG.supabaseAnonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  });
+  supabaseClient.auth.onAuthStateChange(async (_event, session) => {
+    await syncSupabaseSession(session);
+  });
+  try {
+    const { data } = await supabaseClient.auth.getSession();
+    if (data && data.session) {
+      await syncSupabaseSession(data.session);
+    }
+  } catch (_) {}
+}
+
 function updateAuthUI() {
   const user = getCurrentUser();
   const loggedIn = !!user;
   $('guestBanner').classList.toggle('hidden', loggedIn);
+  const roleBadge = $('menuUserRole');
   if (loggedIn) {
     const name = user.name || user.email.split('@')[0];
+    const role = getCurrentUserRole();
     $('userNameText').textContent = name;
     $('userAvatar').textContent = name.charAt(0).toUpperCase();
     $('menuUserName').textContent = name;
     $('menuUserEmail').textContent = user.email;
+    if (roleBadge) {
+      roleBadge.textContent = role === 'owner' ? 'Owner Account' : 'Customer Account';
+      roleBadge.classList.remove('hidden');
+    }
     $('menuLogoutBtn').classList.remove('hidden');
   } else {
     $('userNameText').textContent = 'Sign In';
     $('userAvatar').textContent = 'G';
     $('menuUserName').textContent = 'Guest';
     $('menuUserEmail').textContent = 'Preview Mode';
+    if (roleBadge) roleBadge.classList.add('hidden');
     $('menuLogoutBtn').classList.add('hidden');
   }
 }
+
 function openAuthModal(reasonText) {
   $('authMsg').classList.add('hidden'); $('authErr').classList.add('hidden');
   $('authSubtitle').textContent = reasonText
@@ -4115,8 +4204,12 @@ document.addEventListener('click', e => {
 });
 $('menuApiBtn').onclick = () => { $('profileMenu').classList.add('hidden'); switchView('api'); };
 $('menuUpdateBtn').onclick = () => { $('profileMenu').classList.add('hidden'); $('versionCardBtn').click(); };
-$('menuLogoutBtn').onclick = () => {
+$('menuLogoutBtn').onclick = async () => {
   $('profileMenu').classList.add('hidden');
+  if (supabaseClient) {
+    try { await supabaseClient.auth.signOut(); } catch (_) {}
+  }
+  currentProfile = null;
   localStorage.removeItem(AUTH_SESSION_KEY);
   updateAuthUI();
   showStatus('You have been logged out.');
@@ -4142,6 +4235,44 @@ $('authSubmitBtn').onclick = async () => {
     $('authErr').textContent = 'Password must be at least 6 characters.';
     $('authErr').classList.remove('hidden'); return;
   }
+
+  if (supabaseClient) {
+    $('authSubmitBtn').disabled = true;
+    $('authSubmitBtn').textContent = authMode === 'signup' ? 'Creating Account…' : 'Signing In…';
+    try {
+      if (authMode === 'signup') {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: name || email.split('@')[0] } }
+        });
+        if (error) throw error;
+        $('authPasswordInput').value = '';
+        if (!data.session) {
+          $('authMsg').textContent = 'Account created! Please check your email to confirm your address, then sign in.';
+          $('authMsg').classList.remove('hidden');
+          return;
+        }
+        await syncSupabaseSession(data.session);
+      } else {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        $('authPasswordInput').value = '';
+        await syncSupabaseSession(data.session);
+      }
+      $('authModal').classList.add('hidden');
+      showStatus(`Welcome, ${getCurrentUser().name}! Signed in securely.`);
+    } catch (err) {
+      $('authErr').textContent = (err && err.message) ? err.message : 'Authentication failed. Please try again.';
+      $('authErr').classList.remove('hidden');
+    } finally {
+      $('authSubmitBtn').disabled = false;
+      $('authSubmitBtn').textContent = authMode === 'signup' ? 'Create Account' : 'Sign In';
+    }
+    return;
+  }
+
+  // Local fallback when Supabase URL/Anon Key are not yet configured
   const users = getAuthUsers();
   const passHash = await hashPassword(password);
   if (authMode === 'signup') {
@@ -4149,10 +4280,10 @@ $('authSubmitBtn').onclick = async () => {
       $('authErr').textContent = 'An account with this email already exists. Switch to Sign In.';
       $('authErr').classList.remove('hidden'); return;
     }
-    const newUser = { name: name || email.split('@')[0], email, provider: 'email', passHash, createdAt: Date.now() };
+    const newUser = { name: name || email.split('@')[0], email, provider: 'email', role: 'customer', passHash, createdAt: Date.now() };
     users[email] = newUser;
     localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
-    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ name: newUser.name, email: newUser.email, provider: 'email', signedInAt: Date.now() }));
+    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ name: newUser.name, email: newUser.email, provider: 'email', role: 'customer', signedInAt: Date.now() }));
   } else {
     const existing = users[email];
     if (!existing) {
@@ -4163,19 +4294,36 @@ $('authSubmitBtn').onclick = async () => {
       $('authErr').textContent = 'Incorrect password. Please try again.';
       $('authErr').classList.remove('hidden'); return;
     }
-    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ name: existing.name, email: existing.email, provider: 'email', signedInAt: Date.now() }));
+    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ name: existing.name, email: existing.email, provider: 'email', role: 'customer', signedInAt: Date.now() }));
   }
   $('authPasswordInput').value = '';
   updateAuthUI();
   $('authModal').classList.add('hidden');
   showStatus(`Welcome, ${getCurrentUser().name}! You will stay signed in across updates.`);
 };
-$('googleLoginBtn').onclick = () => {
-  $('authErr').textContent = AUTH_CONFIG.googleClientId ? 'Redirecting to Google sign-in…' : 'Live Google OAuth requires a Client ID. Please sign in with Gmail + Password below.';
+
+$('googleLoginBtn').onclick = async () => {
+  $('authErr').classList.add('hidden'); $('authMsg').classList.add('hidden');
+  if (supabaseClient) {
+    try {
+      const redirectUrl = window.location.href.split('#')[0].split('?')[0];
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: redirectUrl }
+      });
+      if (error) throw error;
+    } catch (err) {
+      $('authErr').textContent = (err && err.message) ? err.message : 'Google sign-in failed.';
+      $('authErr').classList.remove('hidden');
+    }
+    return;
+  }
+  $('authErr').textContent = 'Configure AUTH_CONFIG.supabaseUrl and supabaseAnonKey in src/index.html to enable Google OAuth.';
   $('authErr').classList.remove('hidden');
 };
+
 $('facebookLoginBtn').onclick = () => {
-  $('authErr').textContent = AUTH_CONFIG.facebookAppId ? 'Redirecting to Facebook sign-in…' : 'Live Facebook OAuth requires a Meta App ID. Please sign in with Gmail + Password below.';
+  $('authErr').textContent = AUTH_CONFIG.facebookAppId ? 'Redirecting to Facebook sign-in…' : 'Facebook OAuth is not enabled. Use Google or Email + Password below.';
   $('authErr').classList.remove('hidden');
 };
 
@@ -4187,6 +4335,7 @@ refreshKeyUI();
 refreshPromptUI();
 renderCredits();
 updateAuthUI();
+initSupabaseAuth();
 if ((IS_DESKTOP_APP || getUpdateUrl()) && localStorage.getItem('pixlore_auto_check') !== '0') {
   setTimeout(() => checkForUpdates(true), 600);
 }
