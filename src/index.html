@@ -597,6 +597,28 @@ body.light .menu-item.danger{color:#b91c1c}
   box-shadow:none;
 }
 .seg-tab svg{width:14px;height:14px;flex:none}
+.card-api-bar{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:8px;
+}
+.api-mini-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--ink-soft);
+  font-size:11.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:border-color .16s ease,background .16s ease,color .16s ease;
+}
+.api-mini-btn:hover{border-color:var(--border-hi);background:var(--surface-hover);color:var(--ink)}
+.api-mini-btn svg{width:13px;height:13px;flex:none}
+.api-mini-btn .dot{width:7px;height:7px}
 .card-sub{
   margin:0 0 14px;
   font-size:12.5px;
@@ -650,6 +672,14 @@ body.light .tile{background:#e4e4e7;color:#27272a}
 .platform.selected .tile{
   background:var(--accent);
   color:#fff;
+}
+.tile-logo{
+  width:24px;
+  height:24px;
+  border-radius:7px;
+  object-fit:cover;
+  flex:none;
+  display:block;
 }
 
 /* Sliders */
@@ -1947,7 +1977,7 @@ body.light .upd-switch .slider{background:#d4d4d8}
     padding-right:4px;
     padding-bottom:18px;
   }
-  #viewHistory,#viewTemplates,#viewApi,#viewUpdate{
+  #viewHistory,#viewTools,#viewApi,#viewUpdate{
     flex:1;
     min-height:0;
     overflow-y:auto;
@@ -1956,6 +1986,97 @@ body.light .upd-switch .slider{background:#d4d4d8}
     padding-bottom:22px;
   }
 }
+/* Sidebar Tools submenu */
+.nav-caret{
+  margin-left:auto;
+  width:14px;
+  height:14px;
+  color:var(--muted);
+  transition:transform .18s ease;
+  flex:none;
+}
+.nav-item.expanded .nav-caret{transform:rotate(180deg)}
+.nav-sublist{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:2px 0 4px 18px;
+}
+.nav-sublist.hidden{display:none}
+.nav-subitem{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 10px;
+  border-radius:9px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  text-align:left;
+  transition:background .15s ease,color .15s ease;
+}
+.nav-subitem:hover{background:var(--surface-2);color:var(--ink)}
+.nav-subitem.active{background:rgba(255,100,34,.12);color:var(--accent-hi)}
+.nav-subitem svg{width:14px;height:14px;flex:none}
+/* Tools View */
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:14px;
+  margin-bottom:18px;
+}
+.tool-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  cursor:pointer;
+  text-align:left;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease;
+}
+.tool-card:hover{border-color:var(--border-hi);background:var(--surface-2);transform:translateY(-1px)}
+.tool-card.active{border-color:var(--accent);background:rgba(255,100,34,.08)}
+.tool-card-ico{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+}
+.tool-card-ico svg{width:18px;height:18px}
+.tool-card-title{font-size:14px;font-weight:700;color:var(--ink)}
+.tool-card-desc{font-size:12px;color:var(--muted);line-height:1.45}
+.tool-workspace{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  padding:20px;
+}
+.palette-swatches{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.swatch-chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+  color:var(--ink);
+}
+.swatch-color{width:20px;height:20px;border-radius:6px;border:1px solid rgba(255,255,255,.15)}
 .modal-card,.profile-menu{overscroll-behavior:contain}
 
 /* Responsive */
@@ -2005,6 +2126,20 @@ body.light .upd-switch .slider{background:#d4d4d8}
       </span>
       Home
     </button>
+    <button id="navTools" class="nav-item" type="button" aria-expanded="false">
+      <span class="nav-ico-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </span>
+      Tools
+      <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div id="toolsSubmenu" class="nav-sublist hidden">
+      <button class="nav-subitem" type="button" data-tool="bg-remover">Background Remover</button>
+      <button class="nav-subitem" type="button" data-tool="image-upscaler">Image Upscaler</button>
+      <button class="nav-subitem" type="button" data-tool="video-upscaler">Video Upscaler</button>
+      <button class="nav-subitem" type="button" data-tool="ai-eps-jpg">AI / EPS to JPG</button>
+      <button class="nav-subitem" type="button" data-tool="color-palette">Color Palette</button>
+    </div>
 
     <p class="nav-section">Manage</p>
     <button id="navHistory" class="nav-item" type="button">
@@ -2013,21 +2148,8 @@ body.light .upd-switch .slider{background:#d4d4d8}
       </span>
       History
     </button>
-    <button id="navTemplates" class="nav-item" type="button">
-      <span class="nav-ico-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      </span>
-      Templates
-    </button>
 
     <p class="nav-section">Setup</p>
-    <button id="navApi" class="nav-item" type="button">
-      <span class="nav-ico-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.8 12.2 8.2-8.2"/><path d="m15 8 3 3"/><path d="m17.5 5.5 2 2"/></svg>
-      </span>
-      API Keys
-      <span id="apiDot" class="dot dot-red" title="Not connected"></span>
-    </button>
     <button id="navUpdate" class="nav-item" type="button">
       <span class="nav-ico-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
@@ -2098,12 +2220,6 @@ body.light .upd-switch .slider{background:#d4d4d8}
       <p id="pageSubtitle">Everything for your stock work, in one place.</p>
     </div>
     <div class="topbar-actions">
-      <button id="topApiBtn" class="pill-btn" type="button">
-        <svg class="api-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.8 12.2 8.2-8.2"/><path d="m15 8 3 3"/></svg>
-        API Keys
-        <span id="apiDotTop" class="dot dot-red"></span>
-      </button>
-
       <div class="profile-wrap">
         <button id="profileBtn" class="profile-btn" type="button">
           <span class="profile-avatar" id="userAvatar">G</span>
@@ -2133,6 +2249,13 @@ body.light .upd-switch .slider{background:#d4d4d8}
     <!-- Left Settings Column -->
     <div class="left-col">
       <div class="card">
+        <div class="card-api-bar">
+          <button id="topApiBtn" class="api-mini-btn" type="button" title="Configure Gemini API Key">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.8 12.2 8.2-8.2"/><path d="m15 8 3 3"/></svg>
+            <span>API Keys</span>
+            <span id="apiDotTop" class="dot dot-red"></span>
+          </button>
+        </div>
         <div class="seg-tabs" role="tablist">
           <button id="tabMetadata" class="seg-tab active" type="button" role="tab">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -2149,28 +2272,24 @@ body.light .upd-switch .slider{background:#d4d4d8}
           <p class="card-sub">Choose a marketplace, then set the size limits.</p>
           <div class="platforms">
             <button id="platformAdobe" class="platform selected" type="button">
-              <span class="tile">A</span>
+              <img class="tile-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAEADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAEEBwUGCAP/xAAvEAABAgUDAwMDAwUAAAAAAAABAgMABAUGERIhMQcTQVFhgRQicQgjoTI2dLLR/8QAGwEAAQUBAQAAAAAAAAAAAAAAAQADBQYHBAj/xAAqEQABAwMBBwQDAQAAAAAAAAABAAIDBAURMRIhQVFhkbEiMnGBFKHB8P/aAAwDAQACEQMRAD8AmQGDMEYKvRKIIY3OPPpCJwcHY+hgoJQ8QGD2gIoghwvMJJA5jZ+mlsi6blTJPrUiUZQXpgpOFFIIASPQknn0zGsRv/QysytLuxyXnHEtInme0hajgBwKykE++4/OIkbTHDLWxsm9pO9Rl5lmioZXwe4Dd/T9BWrUKjZdjMMyrqZSQK05baaZKnFAbZOASfyYgPXhYVflHpRc1JOLW2oJRNy+jJweCsYz8x69R7BlrsW3ONTapSfab7aVlOpC05JAUOdiTuPXzFMXZZlftrK6hKBcrnAmWTrbP58p+QIvN2rrhQuIZA0w/HDrg7u2Fn9mt1tuDGl87hOeZ49Mjf3z8KLY8g1U7rpMlMNF1h6ZQl1JzhSeSDj2EWb1ltyh0ezGnKVSJWWeXONoK22vv06VEjPPiIXQm5KZIsmgv9762dnCpnS3lONA5V4/pMWddlw0226aifqfd7K3Q0O23rOogkbfBjks1upX2qRznjLtTgenp/sartvl0rGXiNrGOw3RuT69+un1x0XLJBGxBEKM5fdTlKzd1Qqcjr+nmFpUjWnSdkJG4/IMYSKLOxscjmNOQCRnn1WgQSOkia97dkkAkcun0lBjYnwOTAIsHolNUZqrVKVrTsmhmal0oSia06HCFZx922YeoaYVU7YS7ZzxKZuFWaSndMG7WzwHyodq9SbjoaES7jyajKI2DUySVJHolfI+cxdtsVmnXhbQnEyx7DwU08w8AcEbKSfBH/Yw7vTuxZtQfbpzSUnf9mZWlJ+ArEetXuS1LHon0koqWBaSezJS6wpalH15xk8qP8xotsgrLcHfmzNMQHE58j9b1mN1qKK6OaKCBwmJ4ADwT33dSqqtWnt0nrOxTWSS1LVBxtsnnTpVjPxiN+/UF/ZUr/nt/wCi4qe36+pi/Ja4qgc5nC/MFIzgKJ1YHsD/ABHQFcp9AvCgJYmJhExJqUl1DrDwGCOCCPYkbxGWVrKugqaeEgFxOAeRxjwpa+vfRXGkqZwSGtAJHME58rl+HGWvGRk6bc9QkKe4XJVh3S0orCyRgeRzvmMTFGliMUjozqDjsr/DKJY2yN0IB7pQciFDPMNp1MbDA2HoIQwOBiCCCgnANs42zzBChJI2EEEEBFf/2Q==" alt="Adobe Stock">
               <span class="platform-name">Adobe Stock</span>
             </button>
             <button id="platformShutterstock" class="platform" type="button">
-              <span class="tile">S</span>
+              <img class="tile-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAEADASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAEEAwUGBwL/xAAsEAABBAECBAMJAQAAAAAAAAABAAIDBAUGEQcSIVExQaEyNjdSYXFydLOR/8QAGgEAAgMBAQAAAAAAAAAAAAAAAgcAAQQGCP/EACARAAEFAAEFAQAAAAAAAAAAAAEAAgMEETEFFSEyUWH/2gAMAwEAAhEDEQA/ALalESFXolQilXosPl5GB8eJvvafBzazyD6I2xuf6jUD5Gs9jio+SLPbqWqcgjt1p67yOYNljLCR32IWAoS0tOFW1wcNBQoiKkSIEQKKL2bgZpKk7GDUt6Bk08kjm1Q9u4ja07FwHzEg9fID6rvcnq3TWNuvp3s1TgsR7c8bpOrd+vXstbwe+G+J/GT+j14bxF9+83+69MiS72XpcD4GAl2bv6NJSviod96vYZYeQGbmfAcAW842ZfG5nU1Szi7sVuFlMMc+M7gO53Hb/CFwhX3DHJNK2KGN8kjzs1jGlznHsAPFWrGKyleF01jGXYYm+0+Su9rR9yRsuEtzyXZn2C3nnOEwqUEVGBlYO48DeSqWyKUWJbVCImyitXa+VylaFsNfJ3YYm+yyOw9rR9gDsqsskk0rpZpHyyPO7nvcS5x7knxXwu74J4jG5nU9utlKUNuFlMvayRu4Dudo39SttSGS7MyuHc+BvCw3Z4qMD7Jbx5OclaPh1794T91i9y4w/DfLfjH/AEYtljNJaaxt1lyjhacFiPfkkbH1bv27LgeOeraT8adNUJ2TzySNdacw7tja07hpPzEgdPID6ru46XZelzsneCXbmfowJeyX++9XrvrsIDM3fgOkrxtQpUJbpnoiBSVFEWWpbtU5DJUsz13kcpdFIWEjtuCsKKw4tOhUWhwwq9LmMvKwslyt97CNi11l5B9VRRETpHP9jqpkbGeoxSiKECJf/9k=" alt="Shutterstock">
               <span class="platform-name">Shutterstock</span>
             </button>
             <button id="platformVecteezy" class="platform" type="button">
-              <span class="tile">V</span>
+              <img class="tile-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAEADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAcBCAMFBgQC/8QANRAAAQIFAQYEBQEJAAAAAAAAAQIDAAQFBhEhBxIiMVFxE0FhgQgUFTJCoRYzUoKRo7Gzwf/EABkBAQADAQEAAAAAAAAAAAAAAAYDBAUHCP/EACwRAAEEAQIEBAYDAAAAAAAAAAECAwQFABExEiFRoQZBgZETMmFxseHB8PH/2gAMAwEAAhEDEQA/APbBAIMHof6RwbPRGEEHY5jdWTb79zXExSml+GhWVvOYzuNjme/ID1IiRllbziW0DUnkMifeQw2p1w6JA1OaQkDmYmLNU60bSo0q3LJpVP4yEBcyhK1uK7q5k9BHDbXNn1OlqS7XqFLJlVS/FMy7Y4FI81JHkR540xmEkvwpKjsF0KCiOZAwvD8YRJMgMlJSFHQE6d+nfE9BBBBbFuQftPaLGW1dlpN0CmSz1bpqHkSrSFpW4AQoIAIOfWK5iJzGvU27lYpSkJB4uuY1zSt2qUpcUU8Ou31x/wC06yKZWaE/UqbKss1FlsutuMpAD4AyUnGhyOR64jjvh3Lf7SVEH94ZMFPbfGf+QxtlD6prZ3SFuqKyGS0c9ErUkfoBCOtysOWle6pxpBW1LzDrLzY/NveII76Aj1AhTYqjx5cWxCdAvf1A59+2EatEmTDmVhVxFHJPoTy9dO+dh8RKZn65SlErEv8ALr8PoF73ER643YZdvvKrdgSjk1xqnKcA6T+RKME+8fFQk7evy20ZcTNSjnG060rC2l+n8KhyIPvGyodKTSrflaQ08pxMuwGUuKGCcDGSBG7FgrTOdkBXE24B7/3bD8ywbXXsxikpcaUfLy/3cZVEDAx00iYadV2PuyNLmp419Lny7K3Sn5Qje3Uk4zvacoVg1AMcwm10mCQH06a7cwfwc6xAs4tgkqjq4gN+RH5AyImCIijl/LGbFjnZzTvRTo/uqhCXON25aqnpOvf7FQ7Ngk2l+yFSwUN+WmnEkdArCh/kwpdpdOepd71Rp9BQl6YU+0ToFIWd4EdeZHtDS8BcqIq07AAdv1gagIbupjatySe+v855rOmqy1XZWVok9MSkxNPIay0vAOTjUcjgZOoiwt/1xy3LRm6kyUKmGwlDPiDIUtRAGRpnzPtC92F2k+maNzVBhTaEpKZJKxgqJ0LmOmNB1yT0jB8QFfTMTsrb0u5lMsfHmcH8yMJT7Ak/zCJ61TtXTuSHCQV/KOnQge5+wytaJat7tqM2AUo+Y9eoJ9h9yc0k/tUuedkn5N5FO8J9tTa91hQOFAg44vWOFGgxBBA6TNflEF5ZVp1xxFgx4gIYQE676ZEEETFXLWdbsxu9Vp1ha30LdkJoBMwhH3JI5LA8yMnTzBh3sXLZ9WYQ99WpTyU6pD7iEqSey9RFY4Drz1hDV+I34DXweEKT0Plhq28MR7F34/EUL8yPPH3e+0+j0uTcl6I+1UZ9Qwgt8TTR6qVyPYfpCIm5h+amXZqZdU6+6srcWo5KlHUkxjginaXEiyWC7yA2A2y9UUsarQUtcydydz+siCJiDGVmvn//2Q==" alt="Vecteezy">
               <span class="platform-name">Vecteezy</span>
             </button>
-            <button id="platformFreepik" class="platform" type="button">
-              <span class="tile">F</span>
-              <span class="platform-name">Freepik</span>
+            <button id="platformMagnific" class="platform" type="button">
+              <img class="tile-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAEADASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAEGBAUHCP/EAC4QAAEDAwIEBQMFAQAAAAAAAAEAAgMEBREGIQcSUXETFTFBkRQigVJhorHBgv/EABgBAQEBAQEAAAAAAAAAAAAAAAAHAwEI/8QAIxEAAQMCBwEBAQAAAAAAAAAAAQACAwQRBQYTIUFRkdFCYf/aAAwDAQACEQMRAD8AzVGEClQVeiERERFGEUoiIiIiKFKIiK/8I9F0GqRcJ7oZxT05YyPwn8pLzknfHsMfK2nE/hzbbDpzzWzGqcYZWiobLJz/AGHbI22wcfKvPBq2eW6ConObiSrLql+36j9v8Q1Wm7UMFytlTb6kZhqInRP7EYVMo8vU8mFta5g1HNvfm53HilddmWpixZzmvOm11rcEDY+7lcd4YcObbfdOea3n6ppmlcIGxScg5Btk7b5Ofhavi5ouh0t5fUWs1Bp6gvZJ4r+Yh4wRvj3Gfhd2tNDBbbZTW+mGIaeJsTOwGFVeM1s8y0FWOa3MlIW1LP8Ak/d/EuSsy9Tx4W5rWDUa29+bjc+pQ5lqZcWa5zzpuda3AB2HmxXnRERTNVRFkWyjkuFypqCHPiVMzYm93ED/AFY6sHD25Wyz6spLpdhKaemDngRs5iX4w3bP75/C3pmMkmY15sCRc/xYVUj44HvjF3AGw7PC9M0cEdLSQ00I5Y4WNjYOgAwP6VP4rayZpm0/TUj2m6VTSIR6+E30Mh7e3U9itfU8X9MMp5HQQ3CSUNJYww8occbAnO3dcUv11rb3dp7nXyeJPM7J6NHs0dABsFQ8bzHDDT6dI4Fx2uOB96UzwHLE89TqVrCGt3sf0fnfi73wq1kzU1p+mq3tF0pWgTD08VvoJB39+h7hXCsgjqqSammHNHMx0bx1BGD/AGvKlhutZZbtBc6CTw54HZHRw92nqCNiu10/F/TDqeN08VwilLQXsEIcGnG4Bzv3XcEzHDNT6dW4Bw2ueR97THssTwVOpRMJa7ew/J+deLh1zo5LfcamgmGJKaZ0Tu7SR/ix1v8AiDcrZeNWVdztIlFPU8r3CRnKQ/GHbfjP5WgU7qmMjme1huATY9jhUylkfJAx8gs4gXHR5RERYLdERERERERERERf/9k=" alt="Magnific">
+              <span class="platform-name">Magnific</span>
             </button>
             <button id="platformPond5" class="platform" type="button">
-              <span class="tile">P</span>
+              <img class="tile-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAEADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAUBAgYDBP/EADQQAAEDAwECCgsBAQAAAAAAAAEAAgMEBREGFSESMTU2UVV0lLLRExQiNEFSU2FzdbOV0//EABsBAQADAAMBAAAAAAAAAAAAAAQAAgMBBQcI/8QALBEAAQMCAwYGAwEAAAAAAAAAAQACAwQRMUGREhMiNFGxFCFSYnFyoaLR0v/aAAwDAQACEQMRAD8A9gQUBC8FX0SgKUBaqopdMWy1WiSvoLpVVFbRCpe6GsbG0Ze5uACw/L0pEFOZg43AA66ZXRqioEJaNkknAC3S+ZCyilaH1rRnUl7/ANFn/NWhn0ZJMyPYt7HDcG52izdk4+mtRSNJtvW/n+LI1jx57p36/wClnFCZ6ooYbZqS5W6mLzDTVL4oy85dgHAyUtRZIzG8sdiDZKikEjA9uBF9UKEK8UcksrIoo3ySPPBaxjSS49AA41UC/kFcm2KqONaHWHJumP07f7SLwCw33PIlz7pJ5J9quzXiW3acbFabg8x2lrHhtM8lrvSyHB3bjgjd912MFPLuZeE4DI9QusqKiHfxcQxOftKx660fvkH5WeIL2bAvvUlz7nJ5LrSWG+CrgJstzAEjSSaSTd7Q+yMynm2hwHQpT6mHZPGNQuuvufF87dL4kjKea+58Xzt0viSMrmt5mT5PdcUHKxfUdgj4p5oDnxY+3ReJI080Dz4sfbovEpRczH9h3Ur+Vk+p7Fc6u/XwVkwF6uYAlcAPW5N3tH7pzqu83iK3acdFdrgx0lqa95bUvBe70sgyd+84A3rK1fvs/wCV/iKd6w5M0x+nb/aVKjqJd3NxHLP3BElp4t7DwjE5D0lL9v33ru597k80bfvvXdz73J5pco3oPiJvWdSn+Gh9A0CvNJJNK6WWR8kjzwnPe4kuPSSeNVUKVkTfzK2AtgoCZ6WrobZqS23GpDzDTVLJZAwZdgHJwOlLFKvHIY3h7cQbqksYlYWOwItqtJNBoySZ8m2b2OG8uxs5nxOfqLz6ur7bWC1U9rkqZYKGhFMZJ4hG5xD3uzgE/MPikaEh9XtMc1rAL42v85kozKPZe17nl1sL26WyAQhCgIaYpQhCii//2Q==" alt="Pond5">
               <span class="platform-name">Pond5</span>
-            </button>
-            <button id="platformGeneral" class="platform" type="button">
-              <span class="tile">G</span>
-              <span class="platform-name">General</span>
             </button>
           </div>
 
@@ -2347,9 +2466,10 @@ body.light .upd-switch .slider{background:#d4d4d8}
     </div>
   </section>
 
-  <!-- ===== VIEW: TEMPLATES ===== -->
-  <section id="viewTemplates" class="hidden">
-    <div class="subview-grid" id="templatesGrid"></div>
+  <!-- ===== VIEW: TOOLS ===== -->
+  <section id="viewTools" class="hidden">
+    <div class="tools-grid" id="toolsGrid"></div>
+    <div class="tool-workspace" id="toolWorkspace"></div>
   </section>
 
   <!-- ===== VIEW: API KEYS ===== -->
@@ -2599,8 +2719,8 @@ body.light .upd-switch .slider{background:#d4d4d8}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const APP_VERSION = '1.3.6';
-const APP_VERSION_CODE = 16;
+const APP_VERSION = '1.3.7';
+const APP_VERSION_CODE = 17;
 const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/update.json';
 const $ = id => document.getElementById(id);
 
@@ -3063,9 +3183,8 @@ const PLATFORM_CONFIG = {
   'Adobe Stock': { btnId: 'platformAdobe', maxKw: 49, hasDesc: false, hint: 'Adobe Stock: Title + Keywords only (max 49).' },
   'Shutterstock': { btnId: 'platformShutterstock', maxKw: 50, hasDesc: true, hint: 'Shutterstock: Title + Description + Keywords + Category (max 50).' },
   'Vecteezy': { btnId: 'platformVecteezy', maxKw: 50, hasDesc: true, hint: 'Vecteezy: Title + Description + Keywords (max 50).' },
-  'Freepik': { btnId: 'platformFreepik', maxKw: 50, hasDesc: true, hint: 'Freepik: Title + Keywords + Description (max 50).' },
-  'Pond5': { btnId: 'platformPond5', maxKw: 50, hasDesc: true, hint: 'Pond5: Title + Description + Keywords (max 50).' },
-  'General': { btnId: 'platformGeneral', maxKw: 50, hasDesc: true, hint: 'General: Title + Description + Keywords + Category (max 50).' }
+  'Magnific': { btnId: 'platformMagnific', maxKw: 50, hasDesc: true, hint: 'Magnific: Title + Keywords + Description (max 50).' },
+  'Pond5': { btnId: 'platformPond5', maxKw: 50, hasDesc: true, hint: 'Pond5: Title + Description + Keywords (max 50).' }
 };
 
 function setPlatform(p) {
@@ -3107,24 +3226,122 @@ function setTheme(mode) {
 }
 $('navTheme').onclick = () => setTheme(document.body.classList.contains('light') ? 'dark' : 'light');
 
+// ===== TOOLS =====
+const TOOLS_LIST = [
+  { id: 'bg-remover', name: 'Background Remover', desc: 'Remove image backgrounds cleanly for isolated stock assets and PNG cutouts.', accept: 'image/*', actionLabel: 'Select Image' },
+  { id: 'image-upscaler', name: 'Image Upscaler', desc: 'Enhance and upscale low-resolution images to crisp 2x/4x stock quality.', accept: 'image/*', actionLabel: 'Select Image' },
+  { id: 'video-upscaler', name: 'Video Upscaler', desc: 'Upscale stock video clips to sharp HD / 4K resolution.', accept: 'video/*', actionLabel: 'Select Video' },
+  { id: 'ai-eps-jpg', name: 'AI / EPS to JPG', desc: 'Convert Adobe Illustrator (.ai) and vector (.eps) files into high-res JPGs.', accept: '.ai,.eps,application/postscript,image/*', actionLabel: 'Select AI / EPS File' },
+  { id: 'color-palette', name: 'Color Palette', desc: 'Extract dominant hex color swatches from any image with one-click copy.', accept: 'image/*', actionLabel: 'Pick Image to Extract Colors' }
+];
+let activeToolId = 'bg-remover';
+
+function selectTool(toolId) {
+  activeToolId = toolId || 'bg-remover';
+  document.querySelectorAll('#toolsSubmenu .nav-subitem').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tool === activeToolId);
+  });
+  renderToolsView();
+}
+
+function renderToolsView() {
+  const grid = $('toolsGrid');
+  const ws = $('toolWorkspace');
+  if (!grid || !ws) return;
+  grid.innerHTML = '';
+  TOOLS_LIST.forEach(t => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'tool-card' + (t.id === activeToolId ? ' active' : '');
+    card.innerHTML = `
+      <div class="tool-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+      <div class="tool-card-title">${t.name}</div>
+      <div class="tool-card-desc">${t.desc}</div>
+    `;
+    card.onclick = () => selectTool(t.id);
+    grid.appendChild(card);
+  });
+
+  const cur = TOOLS_LIST.find(t => t.id === activeToolId) || TOOLS_LIST[0];
+  ws.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:17px">${cur.name}</h2>
+        <p class="muted" style="margin:0;font-size:13px">${cur.desc}</p>
+      </div>
+      <label class="pill-btn primary" style="cursor:pointer">
+        ${cur.actionLabel}
+        <input id="toolFileInput" type="file" accept="${cur.accept}" class="hidden">
+      </label>
+    </div>
+    <div id="toolOutputArea" class="muted" style="font-size:13px;padding:18px;border:1px dashed var(--border-hi);border-radius:12px;text-align:center">
+      Choose a file above to run <strong>${cur.name}</strong>.
+    </div>
+  `;
+
+  const inp = $('toolFileInput');
+  if (inp) {
+    inp.onchange = e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const out = $('toolOutputArea');
+      if (cur.id === 'color-palette' && file.type.startsWith('image/')) {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = 48; canvas.height = 48;
+          ctx.drawImage(img, 0, 0, 48, 48);
+          const data = ctx.getImageData(0, 0, 48, 48).data;
+          const counts = {};
+          for (let i = 0; i < data.length; i += 4) {
+            const r = Math.round(data[i] / 32) * 32;
+            const g = Math.round(data[i + 1] / 32) * 32;
+            const b = Math.round(data[i + 2] / 32) * 32;
+            const hex = '#' + [r, g, b].map(v => Math.min(255, v).toString(16).padStart(2, '0')).join('').toUpperCase();
+            counts[hex] = (counts[hex] || 0) + 1;
+          }
+          const topColors = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
+          out.style.textAlign = 'left';
+          out.innerHTML = `<div style="font-weight:700;color:var(--ink);margin-bottom:6px">Extracted Palette (${file.name}) — click any swatch to copy:</div><div class="palette-swatches">${topColors.map(hex => `<button type="button" class="swatch-chip" data-hex="${hex}"><span class="swatch-color" style="background:${hex}"></span><span>${hex}</span></button>`).join('')}</div>`;
+          out.querySelectorAll('.swatch-chip').forEach(btn => {
+            btn.onclick = () => {
+              navigator.clipboard?.writeText(btn.dataset.hex);
+              showStatus(`Copied ${btn.dataset.hex}`);
+            };
+          });
+          URL.revokeObjectURL(url);
+        };
+        img.src = url;
+      } else {
+        out.innerHTML = `<div style="color:var(--ink);font-weight:700;margin-bottom:4px">Selected: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div><div>${cur.name} processing pipeline is ready for backend/API connection.</div>`;
+      }
+    };
+  }
+}
+
 // ===== NAVIGATION =====
 const VIEW_META = {
   home: { id: 'viewHome', nav: 'navHome', title: 'Home', sub: 'Everything for your stock work, in one place.' },
+  tools: { id: 'viewTools', nav: 'navTools', title: 'Tools', sub: 'Quick utilities for background removal, upscaling, conversion, and colors.' },
   history: { id: 'viewHistory', nav: 'navHistory', title: 'History', sub: 'Browse and re-export your recent metadata batches.' },
-  templates: { id: 'viewTemplates', nav: 'navTemplates', title: 'Templates', sub: 'One-click presets for faster stock metadata.' },
-  api: { id: 'viewApi', nav: 'navApi', title: 'API Keys', sub: 'Connect Google Gemini AI with your API key.' },
+  api: { id: 'viewApi', nav: null, title: 'API Keys', sub: 'Connect Google Gemini AI with your API key.' },
   update: { id: 'viewUpdate', nav: 'navUpdate', title: 'App Updates', sub: 'Keep Pixlore up to date with the latest features and fixes.' }
 };
 
 function switchView(name) {
   Object.keys(VIEW_META).forEach(k => {
-    $(VIEW_META[k].id).classList.toggle('hidden', k !== name);
-    $(VIEW_META[k].nav).classList.toggle('active', k === name);
+    const viewEl = $(VIEW_META[k].id);
+    if (viewEl) viewEl.classList.toggle('hidden', k !== name);
+    if (VIEW_META[k].nav && $(VIEW_META[k].nav)) {
+      $(VIEW_META[k].nav).classList.toggle('active', k === name);
+    }
   });
   $('pageTitle').textContent = VIEW_META[name].title;
   $('pageSubtitle').textContent = VIEW_META[name].sub;
   if (name === 'history') renderHistory();
-  if (name === 'templates') renderTemplates();
+  if (name === 'tools') renderToolsView();
   if (name === 'api') {
     $('apiKeyInput').value = getKey();
     $('apiKeyInput').type = 'password';
@@ -3142,9 +3359,20 @@ function switchView(name) {
 }
 
 $('navHome').onclick = () => switchView('home');
+$('navTools').onclick = () => {
+  const submenu = $('toolsSubmenu');
+  const isHidden = submenu.classList.toggle('hidden');
+  $('navTools').classList.toggle('expanded', !isHidden);
+  $('navTools').setAttribute('aria-expanded', String(!isHidden));
+  switchView('tools');
+};
+document.querySelectorAll('#toolsSubmenu .nav-subitem').forEach(btn => {
+  btn.onclick = () => {
+    selectTool(btn.dataset.tool);
+    switchView('tools');
+  };
+});
 $('navHistory').onclick = () => switchView('history');
-$('navTemplates').onclick = () => switchView('templates');
-$('navApi').onclick = () => switchView('api');
 if ($('navUpdate')) $('navUpdate').onclick = () => switchView('update');
 $('topApiBtn').onclick = () => switchView('api');
 $('navExport').onclick = () => {
@@ -4510,7 +4738,7 @@ function exportCsvForRows(targetPlatform, targetRows) {
   if (targetPlatform === 'Adobe Stock') {
     rows.push(['Filename', 'Title', 'Keywords'].map(csvCell).join(','));
     targetRows.forEach(r => rows.push([r.name, r.title, Array.isArray(r.keywords) ? r.keywords.join(', ') : r.keywords].map(csvCell).join(',')));
-  } else if (targetPlatform === 'Freepik') {
+  } else if (targetPlatform === 'Magnific' || targetPlatform === 'Freepik') {
     rows.push(['File name', 'Title', 'Keywords', 'Description'].map(csvCell).join(','));
     targetRows.forEach(r => rows.push([r.name, r.title, Array.isArray(r.keywords) ? r.keywords.join(', ') : r.keywords, r.description].map(csvCell).join(',')));
   } else if (targetPlatform === 'Vecteezy') {

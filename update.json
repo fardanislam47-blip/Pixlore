@@ -1,7 +1,7 @@
 {
-  "versionName": "1.3.6",
-  "versionCode": 16,
-  "notes": "Prompt Maker mode now shows a dedicated inline Prompt box per image with Copy Prompt and Regenerate buttons.\nSimplified Prompt Maker sidebar to a single White Background toggle (forces pure solid white studio cutout prompts when ON).\nRemoved AI: Yes/No badge from cards, removed + New batch and Checking update from the header, and removed API Keys & Model / Check for updates from the profile dropdown.\nCompact Generate button with new Regenerate All button beside Export CSV (works for both Metadata and Prompt Maker).\nFaster professional metadata prompt (~5s target with 6s timeout + retry) and fixed scroll-on-ready behavior.",
+  "versionName": "1.3.7",
+  "versionCode": 17,
+  "notes": "Moved compact API Keys button directly above Metadata Writer / Prompt Maker tabs.\nRemoved Templates and Setup API Keys from the left sidebar, and added a new Tools menu below Home (Background Remover, Image Upscaler, Video Upscaler, AI / EPS to JPG, Color Palette).\nReplaced marketplace 1-letter tiles with official logos, renamed Freepik to Magnific, and removed General.",
   "apkUrl": "",
   "webUrl": "https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/src/index.html"
 }
