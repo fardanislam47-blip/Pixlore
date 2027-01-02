@@ -1,7 +1,7 @@
 {
-  "versionName": "1.3.4",
-  "versionCode": 14,
-  "notes": "Isolated mouse-wheel scrolling per panel (left column, right column, and subviews scroll independently under the cursor).\nRemoved all glow, shadow, and gradient effects from orange buttons and shapes for a crisp flat look.",
+  "versionName": "1.3.5",
+  "versionCode": 15,
+  "notes": "Vertical minimalist metadata cards with image on the left and auto-growing Title & Keywords chip boxes on the right (no inner scrollbars).\nAlways-visible Copy Title, Copy Keywords, and Regenerate buttons on every card.\nCompact horizontal drag & drop bar after uploading files, scrollable list when more than 2 files are added, and smooth auto-scroll during batch generation.\nFixed Gemini 503 high-demand errors with automatic exponential backoff retries and fallback Flash models.",
   "apkUrl": "",
   "webUrl": "https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/src/index.html"
 }

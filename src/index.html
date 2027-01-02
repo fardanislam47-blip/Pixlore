@@ -67,9 +67,16 @@ html.light,body.light{
   --shadow:0 10px 28px rgba(15,23,42,.08);
 }
 body.light .dropzone{background:#fafafb}
+body.light .dropzone.compact{background:#fafafb}
 body.light .nav-item.active{background:rgba(255,100,34,.10)}
 body.light .platform.selected{background:rgba(255,100,34,.08)}
 body.light .result-card{background:#fafafb}
+body.light .meta-card{background:#fafafb;border-color:var(--border)}
+body.light .meta-title-input,body.light .meta-desc-input,body.light .meta-kw-box{background:#ffffff;border-color:var(--border)}
+body.light .meta-kw-chip{background:#f1f1f4;border-color:#d8d8df;color:#18181b}
+body.light .meta-action-btn{background:#f4f4f6;border-color:#d8d8df;color:#27272a}
+body.light .meta-action-btn:hover{background:#ececef;border-color:#c4c4cc}
+body.light .meta-thumb-wrap{background-image:linear-gradient(45deg,#ececef 25%,transparent 25%),linear-gradient(-45deg,#ececef 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ececef 75%),linear-gradient(-45deg,transparent 75%,#ececef 75%);background-color:#ffffff}
 body.light .toggle-track{background:#d4d4d8}
 body.light .modal-backdrop{background:rgba(15,23,42,.45)}
 body.light select option{background:#fff;color:#18181b}
@@ -858,6 +865,29 @@ input[type=range]::-moz-range-thumb{
   border:1px solid var(--border);
   color:var(--muted);
 }
+.dropzone.compact{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 18px;
+  text-align:left;
+  border-radius:var(--r-lg);
+}
+.dropzone.compact .drop-ico-box{
+  width:40px;
+  height:40px;
+  margin:0;
+  flex:none;
+  border-radius:11px;
+}
+.dropzone.compact .drop-ico-box svg{width:20px;height:20px}
+.drop-text-wrap{flex:1;min-width:0}
+.dropzone.compact .drop-text-wrap{display:flex;flex-direction:column;gap:2px}
+.dropzone.compact .drop-title{font-size:14.5px;font-weight:700;line-height:1.25}
+.dropzone.compact .drop-sub{margin:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dropzone.compact .browse-btn{padding:8px 18px;font-size:12.5px;flex:none}
+.dropzone.compact .drop-count,.dropzone.compact .file-chips{display:none}
 
 /* Primary action row */
 .action-row{
@@ -1025,6 +1055,293 @@ input[type=range]::-moz-range-thumb{
   line-height:1;
 }
 .thumb-rm:hover{background:var(--red);border-color:var(--red)}
+
+/* Vertical Metadata Queue Cards */
+.meta-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.meta-list.scrollable{
+  max-height:610px;
+  overflow-y:auto;
+  padding-right:6px;
+  scroll-behavior:smooth;
+}
+.meta-card{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  transition:border-color .18s ease,background .18s ease;
+}
+.meta-card:hover{border-color:var(--border-hi)}
+.meta-card.is-generating{
+  border-color:var(--accent);
+  background:rgba(255,100,34,.04);
+}
+.meta-card.is-error{
+  border-color:rgba(239,68,68,.45);
+}
+.meta-card-body{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+.meta-thumb-col{
+  width:136px;
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.meta-thumb-wrap{
+  width:136px;
+  height:136px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  overflow:hidden;
+  background-color:#18181b;
+  background-image:linear-gradient(45deg,#232327 25%,transparent 25%),linear-gradient(-45deg,#232327 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#232327 75%),linear-gradient(-45deg,transparent 75%,#232327 75%);
+  background-size:14px 14px;
+  background-position:0 0,0 7px,7px -7px,-7px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.meta-thumb-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.meta-index-pill{
+  position:absolute;
+  top:6px;
+  left:6px;
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:6px;
+  background:rgba(10,10,11,.78);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.14);
+}
+.meta-file-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  min-width:0;
+}
+.meta-file-name{
+  font-size:11.5px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
+  flex:1;
+}
+.meta-del-btn{
+  width:26px;
+  height:26px;
+  flex:none;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.meta-del-btn:hover{
+  background:rgba(239,68,68,.14);
+  border-color:rgba(239,68,68,.35);
+  color:var(--red);
+}
+.meta-del-btn svg{width:14px;height:14px}
+.meta-fields-col{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+.meta-field-group{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.meta-field-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.meta-field-label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.55px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.meta-field-meta{
+  font-size:11.5px;
+  color:var(--muted-2);
+  font-weight:600;
+}
+.meta-title-input,.meta-desc-input{
+  width:100%;
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:13.5px;
+  line-height:1.45;
+  font-family:inherit;
+  outline:none;
+  resize:none;
+  overflow:hidden;
+  min-height:40px;
+  height:auto;
+  transition:border-color .15s ease;
+}
+.meta-title-input::placeholder,.meta-desc-input::placeholder{color:var(--muted-2)}
+.meta-title-input:focus,.meta-desc-input:focus{border-color:var(--accent-border)}
+.meta-kw-box{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:9px 10px;
+  min-height:58px;
+  height:auto;
+  overflow:visible;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  cursor:text;
+  transition:border-color .15s ease;
+}
+.meta-kw-box:focus-within{border-color:var(--accent-border)}
+.meta-kw-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:var(--surface-2);
+  border:1px solid var(--border-hi);
+  color:var(--ink-soft);
+  border-radius:7px;
+  padding:4px 8px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.2;
+}
+.meta-kw-chip-x{
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1;
+  padding:0 1px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.meta-kw-chip-x:hover{color:var(--red)}
+.meta-kw-add{
+  flex:1;
+  min-width:120px;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:var(--ink);
+  font-size:12.5px;
+  font-family:inherit;
+  padding:4px 2px;
+}
+.meta-kw-add::placeholder{color:var(--muted-2)}
+.meta-inline-status{
+  font-size:12px;
+  font-weight:600;
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.meta-inline-err{
+  font-size:12px;
+  font-weight:600;
+  color:#fca5a5;
+  background:rgba(239,68,68,.10);
+  border:1px solid rgba(239,68,68,.28);
+  border-radius:8px;
+  padding:7px 10px;
+}
+body.light .meta-inline-err{color:#b91c1c}
+.meta-card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:13px;
+  padding-top:11px;
+  border-top:1px solid var(--border);
+}
+.meta-footer-left,.meta-footer-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.meta-action-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:transparent;
+  border:1px solid var(--border-hi);
+  color:var(--ink-soft);
+  border-radius:8px;
+  padding:6px 11px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.meta-action-btn svg{width:13px;height:13px;flex:none}
+.meta-action-btn:hover{background:var(--surface-hover);border-color:var(--accent-border);color:var(--ink)}
+.meta-action-btn:disabled{opacity:.55;cursor:not-allowed}
+.meta-action-btn.regen{
+  border-color:rgba(255,100,34,.45);
+  color:var(--accent);
+  background:var(--accent-dim);
+}
+.meta-action-btn.regen:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.meta-badge{
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  padding:3px 8px;
+  border-radius:6px;
+  background:var(--bg);
+  border:1px solid var(--border);
+}
+.meta-badge b{color:var(--accent)}
+@media (max-width:720px){
+  .meta-card-body{flex-direction:column}
+  .meta-thumb-col{width:100%;flex-direction:row;align-items:center}
+  .meta-thumb-wrap{width:76px;height:76px;flex:none}
+  .meta-file-row{flex:1}
+  .dropzone.compact{flex-wrap:wrap}
+}
 
 /* Results */
 .results-list{display:flex;flex-direction:column;gap:14px}
@@ -1926,8 +2243,10 @@ body.light .upd-switch .slider{background:#d4d4d8}
         <div class="drop-ico-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg>
         </div>
-        <h2 class="drop-title">Add images or drop them here</h2>
-        <p class="drop-sub">JPG, PNG, WebP, SVG, EPS, AI, PSD, MP4, MOV &mdash; many at once</p>
+        <div class="drop-text-wrap">
+          <h2 class="drop-title" id="dropTitle">Add images or drop them here</h2>
+          <p class="drop-sub" id="dropSub">JPG, PNG, WebP, SVG, EPS, AI, PSD, MP4, MOV &mdash; many at once</p>
+        </div>
         <label class="browse-btn" for="fileInput" id="browseBtnLabel">Browse files</label>
         <p class="drop-count" id="uploadCount">0 images added</p>
         <div class="file-chips">
@@ -1973,7 +2292,7 @@ body.light .upd-switch .slider{background:#d4d4d8}
           <button id="clearAllBtn" class="text-link-btn" type="button">Clear all</button>
         </div>
         <div id="imagesEmptyState" class="empty-state">No images yet. Drop JPG, PNG or WebP files above to begin.</div>
-        <div class="thumbs hidden" id="thumbs"></div>
+        <div class="meta-list hidden" id="thumbs"></div>
       </div>
 
       <!-- Results Card -->
@@ -2257,13 +2576,19 @@ body.light .upd-switch .slider{background:#d4d4d8}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const APP_VERSION = '1.3.4';
-const APP_VERSION_CODE = 14;
+const APP_VERSION = '1.3.5';
+const APP_VERSION_CODE = 15;
 const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/update.json';
 const $ = id => document.getElementById(id);
 
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-const CONCURRENCY = 3;
+const FALLBACK_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-3.5-flash',
+  'gemini-2.5-flash-lite'
+];
+const CONCURRENCY = 1;
 const REQUEST_TIMEOUT_MS = 35000;
 const MAX_BATCH_FILES = 1000;
 const MAX_VISIBLE_THUMBS = 120;
@@ -2735,6 +3060,7 @@ function setPlatform(p) {
   syncSliders();
 
   $('platformHint').textContent = cfg.hint;
+  if (images.length) renderThumbs();
   if (results.length) renderResults();
 }
 Object.keys(PLATFORM_CONFIG).forEach(name => {
@@ -2902,26 +3228,375 @@ $('resetPromptBtn').onclick = () => {
   }
 };
 
-// ===== THUMBS & FILE UPLOAD =====
+// ===== THUMBS & VERTICAL METADATA CARDS =====
+const ICO_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const ICO_REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>';
+const ICO_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+
+function autoResizeTextarea(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = `${Math.max(40, el.scrollHeight)}px`;
+}
+
+function getOrCreateItemResult(im) {
+  let r = results.find(x => x.id === im.id);
+  if (!r) {
+    r = {
+      id: im.id,
+      name: im.displayName || (im.file && im.file.name) || 'image',
+      url: im.url,
+      title: im._draftTitle || '',
+      description: im._draftDesc || '',
+      keywords: Array.isArray(im._draftKeywords) ? im._draftKeywords.slice() : [],
+      category: '',
+      ai_generated: false,
+      error: ''
+    };
+  }
+  return r;
+}
+
+function syncItemResult(im, r) {
+  im.result = r;
+  im._draftTitle = r.title || '';
+  im._draftDesc = r.description || '';
+  im._draftKeywords = Array.isArray(r.keywords) ? r.keywords.slice() : [];
+  const idx = results.findIndex(x => x.id === im.id);
+  if (idx !== -1) results[idx] = r;
+  else if (r.title || (Array.isArray(r.keywords) && r.keywords.length) || r.error) results.push(r);
+}
+
+function scrollCardIntoView(itemId) {
+  const wrap = $('thumbs');
+  if (!wrap) return;
+  const card = wrap.querySelector(`.meta-card[data-item-id="${CSS.escape(itemId)}"]`);
+  if (!card) return;
+  if (wrap.classList.contains('scrollable') && wrap.scrollHeight > wrap.clientHeight) {
+    const targetTop = card.offsetTop - Math.max(8, (wrap.clientHeight - card.offsetHeight) / 2);
+    wrap.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+  } else {
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function buildMetaCard(im, idx) {
+  const showDesc = (PLATFORM_CONFIG[platform] && PLATFORM_CONFIG[platform].hasDesc) || false;
+  const existing = im.result || results.find(x => x.id === im.id) || null;
+  const titleVal = existing ? (existing.title || '') : (im._draftTitle || '');
+  const descVal = existing ? (existing.description || '') : (im._draftDesc || '');
+  const kwArr = existing
+    ? (Array.isArray(existing.keywords) ? existing.keywords.slice() : String(existing.keywords || '').split(',').map(s => s.trim()).filter(Boolean))
+    : (Array.isArray(im._draftKeywords) ? im._draftKeywords.slice() : []);
+  const errText = existing && existing.error ? existing.error : (im._errorText || '');
+  const isGen = !!im._isGenerating;
+
+  const card = document.createElement('div');
+  card.className = 'meta-card' + (isGen ? ' is-generating' : '') + (errText && !isGen ? ' is-error' : '');
+  card.dataset.itemId = im.id;
+
+  const body = document.createElement('div');
+  body.className = 'meta-card-body';
+
+  // Left: thumbnail + index + filename + delete
+  const thumbCol = document.createElement('div');
+  thumbCol.className = 'meta-thumb-col';
+
+  const thumbWrap = document.createElement('div');
+  thumbWrap.className = 'meta-thumb-wrap';
+  const img = document.createElement('img');
+  img.src = im.url;
+  img.alt = im.displayName || `File ${idx + 1}`;
+  img.loading = 'lazy';
+  const idxPill = document.createElement('span');
+  idxPill.className = 'meta-index-pill';
+  idxPill.textContent = `#${idx + 1}`;
+  thumbWrap.append(img, idxPill);
+
+  const fileRow = document.createElement('div');
+  fileRow.className = 'meta-file-row';
+  const fileName = document.createElement('span');
+  fileName.className = 'meta-file-name';
+  fileName.textContent = im.displayName || `File ${idx + 1}`;
+  fileName.title = im.displayName || `File ${idx + 1}`;
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'meta-del-btn';
+  delBtn.title = `Remove ${im.displayName || 'file'}`;
+  delBtn.innerHTML = ICO_TRASH;
+  delBtn.onclick = () => removeImage(idx);
+  fileRow.append(fileName, delBtn);
+
+  thumbCol.append(thumbWrap, fileRow);
+
+  // Right: title + optional description + keywords chip box
+  const fieldsCol = document.createElement('div');
+  fieldsCol.className = 'meta-fields-col';
+
+  // Title
+  const titleGroup = document.createElement('div');
+  titleGroup.className = 'meta-field-group';
+  const titleHead = document.createElement('div');
+  titleHead.className = 'meta-field-head';
+  const titleLbl = document.createElement('span');
+  titleLbl.className = 'meta-field-label';
+  titleLbl.textContent = 'TITLE';
+  const titleCount = document.createElement('span');
+  titleCount.className = 'meta-field-meta';
+  titleCount.textContent = `${titleVal.length} chars`;
+  titleHead.append(titleLbl, titleCount);
+
+  const titleArea = document.createElement('textarea');
+  titleArea.className = 'meta-title-input';
+  titleArea.rows = 1;
+  titleArea.placeholder = 'Stock title will appear here...';
+  titleArea.value = titleVal;
+  titleArea.oninput = e => {
+    const val = e.target.value;
+    const rec = getOrCreateItemResult(im);
+    rec.title = val;
+    syncItemResult(im, rec);
+    titleCount.textContent = `${val.length} chars`;
+    autoResizeTextarea(titleArea);
+  };
+  titleGroup.append(titleHead, titleArea);
+  fieldsCol.appendChild(titleGroup);
+
+  // Description (if platform supports it)
+  let descArea = null;
+  if (showDesc) {
+    const descGroup = document.createElement('div');
+    descGroup.className = 'meta-field-group';
+    const descHead = document.createElement('div');
+    descHead.className = 'meta-field-head';
+    const descLbl = document.createElement('span');
+    descLbl.className = 'meta-field-label';
+    descLbl.textContent = 'DESCRIPTION';
+    const descCount = document.createElement('span');
+    descCount.className = 'meta-field-meta';
+    descCount.textContent = `${descVal.length} chars`;
+    descHead.append(descLbl, descCount);
+
+    descArea = document.createElement('textarea');
+    descArea.className = 'meta-desc-input';
+    descArea.rows = 1;
+    descArea.placeholder = 'Stock description will appear here...';
+    descArea.value = descVal;
+    descArea.oninput = e => {
+      const val = e.target.value;
+      const rec = getOrCreateItemResult(im);
+      rec.description = val;
+      syncItemResult(im, rec);
+      descCount.textContent = `${val.length} chars`;
+      autoResizeTextarea(descArea);
+    };
+    descGroup.append(descHead, descArea);
+    fieldsCol.appendChild(descGroup);
+  }
+
+  // Keywords chip box (auto-growing, zero scrollbar)
+  const kwGroup = document.createElement('div');
+  kwGroup.className = 'meta-field-group';
+  const kwHead = document.createElement('div');
+  kwHead.className = 'meta-field-head';
+  const kwLbl = document.createElement('span');
+  kwLbl.className = 'meta-field-label';
+  kwLbl.textContent = `KEYWORDS (${kwArr.length})`;
+  const kwHint = document.createElement('span');
+  kwHint.className = 'meta-field-meta';
+  kwHint.textContent = 'Enter or comma to add';
+  kwHead.append(kwLbl, kwHint);
+
+  const kwBox = document.createElement('div');
+  kwBox.className = 'meta-kw-box';
+
+  const kwState = kwArr.slice();
+  const addInput = document.createElement('input');
+  addInput.type = 'text';
+  addInput.className = 'meta-kw-add';
+  addInput.placeholder = kwState.length ? 'Add keyword...' : 'Type keyword and press Enter...';
+
+  function commitKeywords() {
+    const rec = getOrCreateItemResult(im);
+    rec.keywords = kwState.slice();
+    syncItemResult(im, rec);
+    kwLbl.textContent = `KEYWORDS (${kwState.length})`;
+    addInput.placeholder = kwState.length ? 'Add keyword...' : 'Type keyword and press Enter...';
+  }
+
+  function renderChips() {
+    kwBox.querySelectorAll('.meta-kw-chip').forEach(el => el.remove());
+    kwState.forEach((kw, kIdx) => {
+      const chip = document.createElement('span');
+      chip.className = 'meta-kw-chip';
+      const txt = document.createElement('span');
+      txt.textContent = kw;
+      const xBtn = document.createElement('button');
+      xBtn.type = 'button';
+      xBtn.className = 'meta-kw-chip-x';
+      xBtn.title = `Remove "${kw}"`;
+      xBtn.textContent = '×';
+      xBtn.onclick = ev => {
+        ev.stopPropagation();
+        kwState.splice(kIdx, 1);
+        renderChips();
+        commitKeywords();
+      };
+      chip.append(txt, xBtn);
+      kwBox.insertBefore(chip, addInput);
+    });
+  }
+
+  function addRawKeywords(raw) {
+    const parts = String(raw || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (!parts.length) return;
+    let changed = false;
+    const seen = new Set(kwState.map(k => k.toLowerCase()));
+    parts.forEach(p => {
+      if (!seen.has(p.toLowerCase())) {
+        kwState.push(p);
+        seen.add(p.toLowerCase());
+        changed = true;
+      }
+    });
+    if (changed) {
+      renderChips();
+      commitKeywords();
+    }
+  }
+
+  addInput.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      if (addInput.value.trim()) {
+        addRawKeywords(addInput.value);
+        addInput.value = '';
+      }
+    } else if (e.key === 'Backspace' && !addInput.value && kwState.length) {
+      kwState.pop();
+      renderChips();
+      commitKeywords();
+    }
+  };
+  addInput.onblur = () => {
+    if (addInput.value.trim()) {
+      addRawKeywords(addInput.value);
+      addInput.value = '';
+    }
+  };
+  kwBox.onclick = e => {
+    if (e.target === kwBox) addInput.focus();
+  };
+  kwBox.appendChild(addInput);
+  renderChips();
+
+  kwGroup.append(kwHead, kwBox);
+  fieldsCol.appendChild(kwGroup);
+
+  if (isGen) {
+    const statusLine = document.createElement('div');
+    statusLine.className = 'meta-inline-status';
+    statusLine.textContent = im._statusText || 'Generating title & keywords…';
+    fieldsCol.appendChild(statusLine);
+  } else if (errText) {
+    const errDiv = document.createElement('div');
+    errDiv.className = 'meta-inline-err';
+    errDiv.textContent = `Error: ${errText}`;
+    fieldsCol.appendChild(errDiv);
+  }
+
+  body.append(thumbCol, fieldsCol);
+  card.appendChild(body);
+
+  // Footer action bar (always visible)
+  const footer = document.createElement('div');
+  footer.className = 'meta-card-footer';
+
+  const leftBtns = document.createElement('div');
+  leftBtns.className = 'meta-footer-left';
+
+  const copyTitleBtn = document.createElement('button');
+  copyTitleBtn.type = 'button';
+  copyTitleBtn.className = 'meta-action-btn';
+  copyTitleBtn.innerHTML = `${ICO_COPY}<span>Copy Title</span>`;
+  copyTitleBtn.onclick = () => copyText(titleArea.value, 'Title copied.');
+
+  const copyKwBtn = document.createElement('button');
+  copyKwBtn.type = 'button';
+  copyKwBtn.className = 'meta-action-btn';
+  copyKwBtn.innerHTML = `${ICO_COPY}<span>Copy Keywords</span>`;
+  copyKwBtn.onclick = () => copyText(kwState.join(', '), 'Keywords copied.');
+
+  leftBtns.append(copyTitleBtn, copyKwBtn);
+
+  if (existing && !existing.error && (existing.title || (existing.keywords && existing.keywords.length))) {
+    const aiBadge = document.createElement('span');
+    aiBadge.className = 'meta-badge';
+    aiBadge.innerHTML = `AI: <b>${existing.ai_generated ? 'Yes' : 'No'}</b>`;
+    leftBtns.appendChild(aiBadge);
+    if (existing.category) {
+      const catBadge = document.createElement('span');
+      catBadge.className = 'meta-badge';
+      catBadge.textContent = existing.category;
+      leftBtns.appendChild(catBadge);
+    }
+  }
+
+  const rightBtns = document.createElement('div');
+  rightBtns.className = 'meta-footer-right';
+  const regenBtn = document.createElement('button');
+  regenBtn.type = 'button';
+  regenBtn.className = 'meta-action-btn regen';
+  regenBtn.disabled = isGen;
+  regenBtn.innerHTML = `${ICO_REFRESH}<span>${isGen ? 'Generating…' : (errText ? 'Retry' : 'Regenerate')}</span>`;
+  regenBtn.onclick = () => regenerateItem(im.id, regenBtn);
+  rightBtns.appendChild(regenBtn);
+
+  footer.append(leftBtns, rightBtns);
+  card.appendChild(footer);
+
+  // Ensure textareas fit their content with zero scrollbar once mounted
+  requestAnimationFrame(() => {
+    autoResizeTextarea(titleArea);
+    if (descArea) autoResizeTextarea(descArea);
+  });
+
+  return card;
+}
+
+function updateCardInPlace(itemId) {
+  const wrap = $('thumbs');
+  if (!wrap) return;
+  const idx = images.findIndex(im => im.id === itemId);
+  if (idx === -1) return;
+  const oldCard = wrap.querySelector(`.meta-card[data-item-id="${CSS.escape(itemId)}"]`);
+  const newCard = buildMetaCard(images[idx], idx);
+  if (oldCard) wrap.replaceChild(newCard, oldCard);
+  else wrap.appendChild(newCard);
+}
+
+function updateDropzoneState() {
+  const dzEl = $('dropzone');
+  const hasFiles = images.length > 0;
+  if (dzEl) dzEl.classList.toggle('compact', hasFiles);
+  const titleEl = $('dropTitle');
+  const subEl = $('dropSub');
+  const label = `${images.length} ${images.length === 1 ? 'image' : 'images'} added`;
+  if (titleEl) titleEl.textContent = hasFiles ? 'Click or drag & drop to add more files' : 'Add images or drop them here';
+  if (subEl) subEl.textContent = hasFiles
+    ? `JPG, PNG, WebP, SVG, EPS, AI, PSD, MP4, MOV • ${label}`
+    : 'JPG, PNG, WebP, SVG, EPS, AI, PSD, MP4, MOV — many at once';
+  $('uploadCount').textContent = label;
+  $('imagesCardCount').textContent = `${images.length} added`;
+}
+
 function renderThumbs() {
   const wrap = $('thumbs');
+  const prevScroll = wrap.scrollTop;
   wrap.innerHTML = '';
   const visible = images.slice(0, MAX_VISIBLE_THUMBS);
   visible.forEach((im, idx) => {
-    const box = document.createElement('div');
-    box.className = 'thumb-item';
-    const img = document.createElement('img');
-    img.src = im.url;
-    img.alt = im.displayName || `File ${idx + 1}`;
-    img.title = im.displayName || `File ${idx + 1}`;
-    const rm = document.createElement('button');
-    rm.type = 'button';
-    rm.className = 'thumb-rm';
-    rm.title = `Remove ${im.displayName || 'file'}`;
-    rm.textContent = '×';
-    rm.onclick = () => removeImage(idx);
-    box.append(img, rm);
-    wrap.appendChild(box);
+    wrap.appendChild(buildMetaCard(im, idx));
   });
 
   if (images.length > MAX_VISIBLE_THUMBS) {
@@ -2932,11 +3607,11 @@ function renderThumbs() {
     wrap.appendChild(more);
   }
 
-  const label = `${images.length} ${images.length === 1 ? 'image' : 'images'} added`;
-  $('uploadCount').textContent = label;
-  $('imagesCardCount').textContent = `${images.length} added`;
+  wrap.classList.toggle('scrollable', images.length > 2);
+  wrap.classList.toggle('hidden', images.length === 0);
   $('imagesEmptyState').classList.toggle('hidden', images.length > 0);
-  $('thumbs').classList.toggle('hidden', images.length === 0);
+  updateDropzoneState();
+  if (prevScroll > 0) wrap.scrollTop = prevScroll;
   refreshPromptUI();
 }
 
@@ -3197,16 +3872,29 @@ function buildGeminiBody(prompt, pic, mode) {
   return payload;
 }
 
-async function callGemini(item, signal, overrideModel) {
-  const key = getKey();
-  const model = overrideModel || getModel();
-  const pic = await prepareItemPayload(item);
-  const basePrompt = item.prompt || defaultPrompt();
-  const prompt = pic
-    ? basePrompt
-    : `${basePrompt}\n\nNote: No visual preview could be decoded for this ${item.kindLabel || 'asset'} file. Infer accurate stock metadata from the filename: "${item.displayName}".`;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+function isTransientGeminiError(status, message) {
+  if ([429, 500, 502, 503, 504].includes(status)) return true;
+  const m = String(message || '').toLowerCase();
+  return /high demand|overloaded|temporarily|unavailable|rate limit|resource_exhausted|try again|quota exceeded|timeout|network/i.test(m);
+}
 
+function sleepWithAbort(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal && signal.aborted) { reject(new DOMException('Aborted', 'AbortError')); return; }
+    const t = setTimeout(() => {
+      if (signal) signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    function onAbort() {
+      clearTimeout(t);
+      reject(new DOMException('Aborted', 'AbortError'));
+    }
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+async function callGeminiSingleAttempt(model, key, prompt, pic, signal) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
   const doRequest = mode => apiHttp(url, {
     method: 'POST',
     body: JSON.stringify(buildGeminiBody(prompt, pic, mode)),
@@ -3229,20 +3917,15 @@ async function callGemini(item, signal, overrideModel) {
   if (res && res.status === 400) {
     let msg = 'Gemini error (400)';
     try { const j = JSON.parse(lastErrText); if (j?.error?.message) msg = `Gemini error (400): ${j.error.message}`; } catch (_) {}
-    throw new Error(msg);
+    const err = new Error(msg); err.status = 400; throw err;
   }
-  if (!res.ok) {
-    let msg = `Gemini API error (${res.status})`;
-    try { const j = await res.json(); if (j?.error?.message) msg = `Gemini error (${res.status}): ${j.error.message}`; } catch (_) {}
-    if (res.status === 404 && !overrideModel) {
-      const rec = msg.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
-      if (rec && rec[1] && rec[1] !== model) {
-        localStorage.setItem('pixlore_gemini_model', rec[1]);
-        if ($('modelSelect')) $('modelSelect').value = rec[1];
-        return await callGemini(item, signal, rec[1]);
-      }
-    }
-    throw new Error(msg);
+  if (!res || !res.ok) {
+    const status = res ? res.status : 0;
+    let msg = `Gemini API error (${status || 'network'})`;
+    try { const j = await res.json(); if (j?.error?.message) msg = `Gemini error (${status}): ${j.error.message}`; } catch (_) {}
+    const err = new Error(msg);
+    err.status = status;
+    throw err;
   }
   const data = await res.json();
   const candidate = data?.candidates?.[0];
@@ -3253,6 +3936,56 @@ async function callGemini(item, signal, overrideModel) {
   const text = (candidate.content?.parts || []).filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('').trim();
   if (!text) throw new Error(`Gemini returned an empty response (${candidate.finishReason || 'EMPTY'}).`);
   return parseGeminiJson(text);
+}
+
+async function callGemini(item, signal, overrideModel, onStatus) {
+  const key = getKey();
+  const primaryModel = overrideModel || getModel();
+  const pic = await prepareItemPayload(item);
+  const basePrompt = item.prompt || defaultPrompt();
+  const prompt = pic
+    ? basePrompt
+    : `${basePrompt}\n\nNote: No visual preview could be decoded for this ${item.kindLabel || 'asset'} file. Infer accurate stock metadata from the filename: "${item.displayName}".`;
+
+  const modelQueue = overrideModel
+    ? [overrideModel]
+    : [primaryModel, ...FALLBACK_MODELS.filter(m => m !== primaryModel)];
+
+  let lastErr = null;
+  for (let mIdx = 0; mIdx < modelQueue.length; mIdx++) {
+    const model = modelQueue[mIdx];
+    const maxAttempts = mIdx === 0 ? 3 : 2;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      if (signal && signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      try {
+        if (onStatus) {
+          if (mIdx > 0 && attempt === 1) onStatus(`Model busy, switching to ${model}…`);
+          else if (attempt > 1) onStatus(`Retrying ${model} (attempt ${attempt}/${maxAttempts})…`);
+        }
+        const parsed = await callGeminiSingleAttempt(model, key, prompt, pic, signal);
+        return parsed;
+      } catch (err) {
+        if (err && err.name === 'AbortError' && signal && signal.aborted) throw err;
+        lastErr = err;
+        const status = err?.status || 0;
+        if (status === 404 && !overrideModel) {
+          const rec = String(err.message || '').match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
+          if (rec && rec[1] && !modelQueue.includes(rec[1])) {
+            modelQueue.splice(mIdx + 1, 0, rec[1]);
+          }
+          break; // try next model immediately
+        }
+        const transient = isTransientGeminiError(status, err?.message) || err?.name === 'AbortError';
+        if (!transient) throw err;
+        if (attempt < maxAttempts) {
+          const waitMs = Math.round((1400 * Math.pow(2, attempt - 1)) + Math.random() * 450);
+          if (onStatus) onStatus(`High demand (${status || 'timeout'}), retrying in ${(waitMs / 1000).toFixed(1)}s…`);
+          await sleepWithAbort(waitMs, signal);
+        }
+      }
+    }
+  }
+  throw lastErr || new Error('Gemini API request failed after retries.');
 }
 
 function clampMetadata(m, item) {
@@ -3290,15 +4023,15 @@ function clampMetadata(m, item) {
   };
 }
 
-// ===== RESULTS =====
+// ===== RESULTS (rendered inline inside vertical cards) =====
 function renderResults() {
+  const card = $('resultsCard');
+  if (card) card.classList.add('hidden');
+  const cnt = $('resultCount');
+  if (cnt) cnt.textContent = `${results.filter(r => !r.error && (r.title || (r.keywords && r.keywords.length))).length} generated`;
   const container = $('results');
-  container.innerHTML = '';
-  const showDesc = (PLATFORM_CONFIG[platform] && PLATFORM_CONFIG[platform].hasDesc) || false;
-
-  $('resultsCard').classList.toggle('hidden', results.length === 0);
-  $('resultCount').textContent = `${results.length} generated`;
-
+  if (container) container.innerHTML = '';
+  if (false) {
   results.forEach((r, idx) => {
     const card = document.createElement('div');
     card.className = 'result-card';
@@ -3390,12 +4123,13 @@ function renderResults() {
     card.appendChild(bar);
     container.appendChild(card);
   });
+  }
 }
 
-async function regenerateOne(idx, btn) {
-  const r = results[idx];
-  const item = images.find(im => im.id === r?.id);
-  if (!r || !item) return;
+async function regenerateItem(itemId, btn) {
+  if (!requireAuth('generate metadata')) return;
+  const item = images.find(im => im.id === itemId);
+  if (!item) return;
   if (!getKey()) { showError('Please add your Gemini API key first in "API Keys".'); return; }
   if (getCreditsLeft() < 1) {
     showError('No credits left. Redeem a code or click Upgrade in the sidebar.');
@@ -3403,17 +4137,37 @@ async function regenerateOne(idx, btn) {
     return;
   }
   hideError(); hideStatus();
-  btn.disabled = true; btn.textContent = 'Generating…';
+  item._isGenerating = true;
+  item._errorText = '';
+  item._statusText = 'Generating title & keywords…';
+  updateCardInPlace(item.id);
+  scrollCardIntoView(item.id);
   try {
-    const m = await callGemini(item);
-    results[idx] = clampMetadata(m, item);
+    const m = await callGemini(item, null, null, statusText => {
+      item._statusText = statusText;
+      updateCardInPlace(item.id);
+    });
+    const rec = clampMetadata(m, item);
+    syncItemResult(item, rec);
     consumeCredit(1);
     showStatus(`Regenerated metadata for ${item.displayName} (1 credit used).`);
   } catch (err) {
-    results[idx].error = err.message;
+    item._errorText = err.message;
+    const rec = getOrCreateItemResult(item);
+    rec.error = err.message;
+    syncItemResult(item, rec);
     showError(`Failed for ${item.displayName}: ${err.message}`);
+  } finally {
+    item._isGenerating = false;
+    item._statusText = '';
+    updateCardInPlace(item.id);
+    renderResults();
   }
-  renderResults();
+}
+
+async function regenerateOne(idx, btn) {
+  const r = results[idx];
+  if (r && r.id) return regenerateItem(r.id, btn);
 }
 
 async function copyText(t, msg) {
@@ -3473,6 +4227,13 @@ $('generateBtn').onclick = async () => {
   const total = images.length;
   startLoading(total);
   results.length = 0;
+  images.forEach(im => {
+    im.result = null;
+    im._errorText = '';
+    im._isGenerating = false;
+    im._statusText = '';
+  });
+  renderThumbs();
   renderResults();
 
   const ordered = new Array(total);
@@ -3488,21 +4249,50 @@ $('generateBtn').onclick = async () => {
       const i = nextIdx++;
       if (i >= total) return;
       const item = images[i];
+      item._isGenerating = true;
+      item._errorText = '';
+      item._statusText = `Generating #${i + 1} of ${total}…`;
+      $('loadingStep').textContent = `Generating #${i + 1} of ${total}: ${item.displayName}`;
+      updateCardInPlace(item.id);
+      scrollCardIntoView(item.id);
+
       try {
-        const m = await callGemini(item, activeAbort.signal);
-        ordered[i] = clampMetadata(m, item);
+        const m = await callGemini(item, activeAbort.signal, null, statusText => {
+          item._statusText = statusText;
+          $('loadingStep').textContent = `${item.displayName}: ${statusText}`;
+          updateCardInPlace(item.id);
+        });
+        const rec = clampMetadata(m, item);
+        ordered[i] = rec;
+        item.result = rec;
+        item._draftTitle = rec.title;
+        item._draftDesc = rec.description;
+        item._draftKeywords = rec.keywords.slice();
         consumeCredit(1);
       } catch (err) {
-        if (stopRequested) return;
+        if (stopRequested) {
+          item._isGenerating = false;
+          item._statusText = '';
+          updateCardInPlace(item.id);
+          return;
+        }
         failCount++;
         const message = err.name === 'AbortError' ? 'Request timed out. Try again.' : err.message;
         if (!firstError) firstError = `${item.displayName}: ${message}`;
-        ordered[i] = { id: item.id, name: item.displayName, url: item.url, title: '', description: '', keywords: [], category: '', ai_generated: false, error: message };
+        const errRec = { id: item.id, name: item.displayName, url: item.url, title: '', description: '', keywords: [], category: '', ai_generated: false, error: message };
+        ordered[i] = errRec;
+        item.result = errRec;
+        item._errorText = message;
+      } finally {
+        item._isGenerating = false;
+        item._statusText = '';
       }
+
       done++;
       updateProgress(done, total);
       results.length = 0;
       ordered.forEach(entry => { if (entry) results.push(entry); });
+      updateCardInPlace(item.id);
       renderResults();
     }
   }
@@ -3523,7 +4313,7 @@ $('generateBtn').onclick = async () => {
   } else if (failCount > 0 && successCount === 0) {
     showError(`Generation failed: ${firstError}`);
   } else if (failCount > 0) {
-    showError(`${failCount} image(s) failed (${firstError}). Click ↻ Retry on failed cards.`);
+    showError(`${failCount} image(s) failed (${firstError}). Click Retry on failed cards.`);
     if (successCount > 0) showStatus(`Done — ${successCount} generated (${successCount} credits used).`);
   } else if (successCount > 0) {
     const secs = ((Date.now() - loadStart) / 1000).toFixed(1);
