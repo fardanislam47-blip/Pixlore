@@ -892,20 +892,22 @@ input[type=range]::-moz-range-thumb{
 /* Primary action row */
 .action-row{
   display:flex;
-  gap:12px;
-  align-items:stretch;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
 }
 .generate-btn{
-  flex:1;
-  min-height:48px;
+  flex:0 1 auto;
+  min-width:190px;
+  min-height:42px;
   border:none;
-  border-radius:14px;
+  border-radius:12px;
   background:var(--accent);
   color:#fff;
-  font-size:15px;
+  font-size:13.5px;
   font-weight:800;
   cursor:pointer;
-  padding:12px 20px;
+  padding:10px 22px;
   box-shadow:none;
   transition:background .15s ease,opacity .15s ease,transform .12s ease;
 }
@@ -919,14 +921,14 @@ input[type=range]::-moz-range-thumb{
 }
 .export-outline-btn{
   flex:none;
-  min-height:48px;
-  padding:0 20px;
-  border-radius:14px;
+  min-height:42px;
+  padding:0 16px;
+  border-radius:12px;
   background:transparent;
   border:1.5px solid var(--accent);
   color:var(--accent);
-  font-size:14px;
-  font-weight:800;
+  font-size:13px;
+  font-weight:700;
   cursor:pointer;
   display:inline-flex;
   align-items:center;
@@ -936,6 +938,27 @@ input[type=range]::-moz-range-thumb{
   transition:background .15s ease;
 }
 .export-outline-btn:hover{background:var(--accent-dim)}
+.regen-all-btn{
+  flex:none;
+  min-height:42px;
+  padding:0 16px;
+  border-radius:12px;
+  background:var(--surface-2);
+  border:1.5px solid var(--border-hi);
+  color:var(--ink-soft);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  white-space:nowrap;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.regen-all-btn svg{width:15px;height:15px}
+.regen-all-btn:hover{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent)}
+.regen-all-btn:disabled{opacity:.5;cursor:not-allowed}
 .export-outline-btn svg{width:16px;height:16px}
 .stop-btn{
   flex:none;
@@ -2080,7 +2103,6 @@ body.light .upd-switch .slider{background:#d4d4d8}
         API Keys
         <span id="apiDotTop" class="dot dot-red"></span>
       </button>
-      <button id="newBatchBtn" class="pill-btn primary" type="button">+ New batch</button>
 
       <div class="profile-wrap">
         <button id="profileBtn" class="profile-btn" type="button">
@@ -2094,17 +2116,9 @@ body.light .upd-switch .slider{background:#d4d4d8}
             <div class="profile-menu-email" id="menuUserEmail">Preview Mode</div>
             <div class="muted hidden" id="menuUserRole" style="margin-top:4px;font-size:11px;font-weight:700;color:#ffab5e;text-transform:uppercase;letter-spacing:.05em">Customer</div>
           </div>
-          <button id="menuApiBtn" class="menu-item" type="button">API Keys &amp; Model</button>
-          <button id="menuUpdateBtn" class="menu-item" type="button">Check for updates</button>
           <button id="menuLogoutBtn" class="menu-item danger" type="button">Log Out</button>
         </div>
       </div>
-
-      <button id="topUpdateBtn" class="pill-btn" type="button" title="Check for updates">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-        <span id="topUpdateText">Checking update</span>
-        <span id="updateDotTop" class="dot hidden"></span>
-      </button>
     </div>
   </header>
 
@@ -2190,20 +2204,25 @@ body.light .upd-switch .slider{background:#d4d4d8}
         </div>
 
         <!-- Prompt Maker panel -->
-        <div id="promptPanel" class="prompt-editor-box hidden">
-          <p class="card-sub">Custom prompt for: <strong id="promptFor" style="color:var(--ink)">No image added yet</strong></p>
-          <select id="promptImage" aria-label="Choose image for prompt"></select>
-          <textarea id="promptText" rows="6" placeholder="Write a custom prompt for this image, or leave the default prompt."></textarea>
-          <div class="btn-row">
-            <button id="savePromptBtn" class="small-btn" type="button">Save Prompt</button>
-            <button id="resetPromptBtn" class="small-btn" type="button">Reset Default</button>
+        <div id="promptPanel" class="hidden" style="margin-top:6px">
+          <div class="opt-group" style="margin-bottom:0">
+            <div class="opt-row">
+              <span class="opt-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/></svg>
+                White Background
+              </span>
+              <label class="toggle" aria-label="Generate prompt with pure white background">
+                <input type="checkbox" id="optWhiteBgToggle">
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <p class="muted" style="margin:6px 0 0;font-size:12px;line-height:1.4">When enabled, generated prompts describe the subject isolated on a pure solid white background.</p>
           </div>
-          <p class="muted" id="promptSaved" style="margin:8px 0 0"></p>
         </div>
       </div>
 
       <!-- Options Card -->
-      <div class="card">
+      <div class="card" id="optionsCard">
         <h3 class="options-title">Options</h3>
 
         <div class="opt-group">
@@ -2266,6 +2285,10 @@ body.light .upd-switch .slider{background:#d4d4d8}
         <button id="exportBtn" class="export-outline-btn" type="button" title="Export CSV for selected platform">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           Export CSV
+        </button>
+        <button id="regenAllBtn" class="regen-all-btn" type="button" title="Regenerate all items in current mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          Regenerate All
         </button>
       </div>
 
@@ -2576,8 +2599,8 @@ body.light .upd-switch .slider{background:#d4d4d8}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const APP_VERSION = '1.3.5';
-const APP_VERSION_CODE = 15;
+const APP_VERSION = '1.3.6';
+const APP_VERSION_CODE = 16;
 const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/update.json';
 const $ = id => document.getElementById(id);
 
@@ -2589,12 +2612,13 @@ const FALLBACK_MODELS = [
   'gemini-2.5-flash-lite'
 ];
 const CONCURRENCY = 1;
-const REQUEST_TIMEOUT_MS = 35000;
+const REQUEST_TIMEOUT_MS = 6000;
 const MAX_BATCH_FILES = 1000;
 const MAX_VISIBLE_THUMBS = 120;
 
 const images = [];
 const results = [];
+let appMode = 'metadata';
 let platform = 'Adobe Stock';
 let activeAbort = null;
 let stopRequested = false;
@@ -3018,9 +3042,9 @@ function syncSliders() {
 
   ['titleLen', 'descLen', 'kwCount'].forEach(id => paintRange($(id)));
 
-  const idx = +$('promptImage').value;
-  if (images[idx] && !images[idx].prompt) {
-    $('promptText').value = defaultPrompt();
+  if ($('promptImage') && $('promptText')) {
+    const idx = +$('promptImage').value;
+    if (images[idx] && !images[idx].prompt) $('promptText').value = defaultPrompt();
   }
 }
 
@@ -3131,102 +3155,64 @@ $('versionCardBtn').onclick = () => {
   if (pendingUpdate) showUpdateModal(pendingUpdate);
   else { switchView('update'); $('checkUpdateBtn').click(); }
 };
-$('newBatchBtn').onclick = () => {
-  switchView('home');
-  if (images.length || results.length) {
-    $('clearAllBtn').click();
-  }
-  $('fileInput').click();
-};
+if ($('newBatchBtn')) {
+  $('newBatchBtn').onclick = () => {
+    switchView('home');
+    if (images.length || results.length) $('clearAllBtn').click();
+    $('fileInput').click();
+  };
+}
+
+function setAppMode(mode) {
+  appMode = mode === 'prompt' ? 'prompt' : 'metadata';
+  const isPrompt = appMode === 'prompt';
+  $('tabMetadata').classList.toggle('active', !isPrompt);
+  $('tabPrompt').classList.toggle('active', isPrompt);
+  $('metaPanel').classList.toggle('hidden', isPrompt);
+  $('promptPanel').classList.toggle('hidden', !isPrompt);
+  if ($('optionsCard')) $('optionsCard').classList.toggle('hidden', isPrompt);
+  if ($('generateBtn')) $('generateBtn').textContent = isPrompt ? 'Generate prompts' : 'Generate metadata';
+  if ($('exportBtn')) $('exportBtn').classList.toggle('hidden', isPrompt);
+  renderThumbs();
+}
 
 // Writer / Prompt segmented tabs
-$('tabMetadata').onclick = () => {
-  $('tabMetadata').classList.add('active');
-  $('tabPrompt').classList.remove('active');
-  $('metaPanel').classList.remove('hidden');
-  $('promptPanel').classList.add('hidden');
-};
-$('tabPrompt').onclick = () => {
-  $('tabPrompt').classList.add('active');
-  $('tabMetadata').classList.remove('active');
-  $('promptPanel').classList.remove('hidden');
-  $('metaPanel').classList.add('hidden');
-  refreshPromptUI();
-};
+$('tabMetadata').onclick = () => setAppMode('metadata');
+$('tabPrompt').onclick = () => setAppMode('prompt');
 
 // ===== PROMPT =====
 function defaultPrompt() {
   const tMax = +$('titleLen').value;
-  const tMin = Math.max(25, tMax - 20);
+  const tMin = Math.max(40, tMax - 25);
   const dMax = +$('descLen').value;
-  const dMin = Math.max(30, dMax - 20);
+  const dMin = Math.max(40, dMax - 25);
   const kw = +$('kwCount').value;
 
   const prefixOn = $('optPrefixToggle').checked && $('optPrefixInput').value.trim();
   const excludeOn = $('optExcludeToggle').checked && $('optExcludeInput').value.trim();
   const extra = [];
-  if (prefixOn) extra.push(`- IMPORTANT: title must start exactly with "${$('optPrefixInput').value.trim()}" `);
-  if (excludeOn) extra.push(`- IMPORTANT: Do NOT include these keywords: ${$('optExcludeInput').value.trim()}`);
+  if (prefixOn) extra.push(`Title MUST start with: "${$('optPrefixInput').value.trim()}"`);
+  if (excludeOn) extra.push(`Exclude keywords: ${$('optExcludeInput').value.trim()}`);
 
-  return `Analyze this stock image and generate commercial stock-agency metadata as JSON.
-Requirements:
-- title: Rich descriptive stock title between ${tMin} and ${tMax} characters (never exceed ${tMax} chars). Include subject, action/mood, colors, style, and potential use case.
-- description: Detailed description between ${dMin} and ${dMax} characters (never exceed ${dMax} chars).
-- keywords: Exactly ${kw} highly relevant, single-word or short-phrase English keywords ordered from most relevant to least relevant, no duplicates.
-- category: Most fitting stock photo category (1-3 words).
-- ai_generated: true if the image looks AI-generated or synthetic, otherwise false.${extra.length ? '\n' + extra.join('\n') : ''}`;
+  return `Return commercial stock-agency metadata JSON for this image. Be fast, crisp, accurate, and high-converting.
+- title: Professional SEO stock title, ${tMin}-${tMax} chars (never exceed ${tMax}). Clear main subject, key details, style, lighting/mood, no fluff.
+- description: Concise buyer-focused description, ${dMin}-${dMax} chars.
+- keywords: Exactly ${kw} high-ranking English keywords ordered most relevant first, single words or short phrases, no duplicates, no spam.
+- category: 1-3 word stock category.
+- ai_generated: boolean.${extra.length ? '\n' + extra.join('\n') : ''}`;
+}
+
+function buildImagePromptInstruction() {
+  const whiteBg = !!($('optWhiteBgToggle') && $('optWhiteBgToggle').checked);
+  if (whiteBg) {
+    return `Write ONE professional, detailed AI image-generation prompt describing this image so that generating from it recreates the same subject, composition, colors, texture, lighting, and commercial quality — strictly isolated on a pure solid white background (#FFFFFF), clean studio cutout, no backdrop clutter, no text or watermarks. Output plain text prompt only (no labels, no quotes, no markdown).`;
+  }
+  return `Write ONE professional, detailed AI image-generation prompt describing this image so that generating from it recreates the same subject, composition, environment, lighting, colors, texture, camera angle, and commercial quality. No text or watermarks. Output plain text prompt only (no labels, no quotes, no markdown).`;
 }
 
 function refreshPromptUI() {
-  const sel = $('promptImage');
-  const prevIdx = sel.value;
-  sel.innerHTML = '';
-  $('promptSaved').textContent = '';
-
-  images.forEach((im, i) => {
-    const o = document.createElement('option');
-    o.value = String(i);
-    o.textContent = im.displayName || im.file.name || `Image ${i + 1}`;
-    sel.appendChild(o);
-  });
-
-  if (images.length) {
-    const idx = images[+prevIdx] ? +prevIdx : 0;
-    sel.value = String(idx);
-    $('promptFor').textContent = images[idx].displayName || `Image ${idx + 1}`;
-    $('promptText').value = images[idx].prompt || defaultPrompt();
-  } else {
-    $('promptFor').textContent = 'No image added yet';
-    $('promptText').value = '';
-  }
+  // Prompt Maker now displays inline per-image prompt boxes on the right side.
 }
-
-$('promptImage').onchange = e => {
-  const idx = +e.target.value;
-  const im = images[idx];
-  $('promptSaved').textContent = '';
-  if (im) {
-    $('promptFor').textContent = im.displayName || `Image ${idx + 1}`;
-    $('promptText').value = im.prompt || defaultPrompt();
-  }
-};
-$('savePromptBtn').onclick = () => {
-  if (!requireAuth('save custom prompts')) return;
-  const i = +$('promptImage').value;
-  if (images[i]) {
-    images[i].prompt = $('promptText').value.trim();
-    $('promptSaved').textContent = `Prompt saved for ${images[i].displayName || `Image ${i + 1}`}.`;
-  }
-};
-$('resetPromptBtn').onclick = () => {
-  if (!requireAuth('reset prompts')) return;
-  const i = +$('promptImage').value;
-  if (images[i]) {
-    images[i].prompt = '';
-    $('promptText').value = defaultPrompt();
-    $('promptSaved').textContent = `Reset to default prompt.`;
-  }
-};
 
 // ===== THUMBS & VERTICAL METADATA CARDS =====
 const ICO_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -3273,22 +3259,25 @@ function scrollCardIntoView(itemId) {
   const card = wrap.querySelector(`.meta-card[data-item-id="${CSS.escape(itemId)}"]`);
   if (!card) return;
   if (wrap.classList.contains('scrollable') && wrap.scrollHeight > wrap.clientHeight) {
-    const targetTop = card.offsetTop - Math.max(8, (wrap.clientHeight - card.offsetHeight) / 2);
-    wrap.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    const targetTop = Math.max(0, card.offsetTop - wrap.offsetTop - 4);
+    wrap.scrollTo({ top: targetTop, behavior: 'smooth' });
   } else {
-    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
 
 function buildMetaCard(im, idx) {
-  const showDesc = (PLATFORM_CONFIG[platform] && PLATFORM_CONFIG[platform].hasDesc) || false;
+  const isPromptMode = appMode === 'prompt';
+  const showDesc = !isPromptMode && ((PLATFORM_CONFIG[platform] && PLATFORM_CONFIG[platform].hasDesc) || false);
   const existing = im.result || results.find(x => x.id === im.id) || null;
   const titleVal = existing ? (existing.title || '') : (im._draftTitle || '');
   const descVal = existing ? (existing.description || '') : (im._draftDesc || '');
   const kwArr = existing
     ? (Array.isArray(existing.keywords) ? existing.keywords.slice() : String(existing.keywords || '').split(',').map(s => s.trim()).filter(Boolean))
     : (Array.isArray(im._draftKeywords) ? im._draftKeywords.slice() : []);
-  const errText = existing && existing.error ? existing.error : (im._errorText || '');
+  const errText = isPromptMode
+    ? (im._promptError || '')
+    : (existing && existing.error ? existing.error : (im._errorText || ''));
   const isGen = !!im._isGenerating;
 
   const card = document.createElement('div');
@@ -3329,9 +3318,79 @@ function buildMetaCard(im, idx) {
 
   thumbCol.append(thumbWrap, fileRow);
 
-  // Right: title + optional description + keywords chip box
+  // Right: Prompt-only (in Prompt Maker mode) OR Title + Keywords (in Metadata Writer mode)
   const fieldsCol = document.createElement('div');
   fieldsCol.className = 'meta-fields-col';
+
+  if (isPromptMode) {
+    const pVal = im.generatedPrompt || '';
+    const pGroup = document.createElement('div');
+    pGroup.className = 'meta-field-group';
+    const pHead = document.createElement('div');
+    pHead.className = 'meta-field-head';
+    const pLbl = document.createElement('span');
+    pLbl.className = 'meta-field-label';
+    pLbl.textContent = 'PROMPT';
+    const pCount = document.createElement('span');
+    pCount.className = 'meta-field-meta';
+    pCount.textContent = `${pVal.length} chars`;
+    pHead.append(pLbl, pCount);
+
+    const pArea = document.createElement('textarea');
+    pArea.className = 'meta-title-input';
+    pArea.rows = 3;
+    pArea.placeholder = 'Generated image prompt will appear here...';
+    pArea.value = pVal;
+    pArea.oninput = e => {
+      im.generatedPrompt = e.target.value;
+      pCount.textContent = `${im.generatedPrompt.length} chars`;
+      autoResizeTextarea(pArea);
+    };
+    pGroup.append(pHead, pArea);
+    fieldsCol.appendChild(pGroup);
+
+    if (isGen) {
+      const statusLine = document.createElement('div');
+      statusLine.className = 'meta-inline-status';
+      statusLine.textContent = im._statusText || 'Generating prompt…';
+      fieldsCol.appendChild(statusLine);
+    } else if (errText) {
+      const errDiv = document.createElement('div');
+      errDiv.className = 'meta-inline-err';
+      errDiv.textContent = `Error: ${errText}`;
+      fieldsCol.appendChild(errDiv);
+    }
+
+    body.append(thumbCol, fieldsCol);
+    card.appendChild(body);
+
+    const footer = document.createElement('div');
+    footer.className = 'meta-card-footer';
+    const leftBtns = document.createElement('div');
+    leftBtns.className = 'meta-footer-left';
+    const copyPromptBtn = document.createElement('button');
+    copyPromptBtn.type = 'button';
+    copyPromptBtn.className = 'meta-action-btn';
+    copyPromptBtn.innerHTML = `${ICO_COPY}<span>Copy Prompt</span>`;
+    copyPromptBtn.onclick = () => copyText(pArea.value, 'Prompt copied.');
+    leftBtns.appendChild(copyPromptBtn);
+
+    const rightBtns = document.createElement('div');
+    rightBtns.className = 'meta-footer-right';
+    const regenBtn = document.createElement('button');
+    regenBtn.type = 'button';
+    regenBtn.className = 'meta-action-btn regen';
+    regenBtn.disabled = isGen;
+    regenBtn.innerHTML = `${ICO_REFRESH}<span>${isGen ? 'Generating…' : (errText ? 'Retry' : 'Regenerate')}</span>`;
+    regenBtn.onclick = () => regenerateItem(im.id, regenBtn);
+    rightBtns.appendChild(regenBtn);
+
+    footer.append(leftBtns, rightBtns);
+    card.appendChild(footer);
+
+    requestAnimationFrame(() => autoResizeTextarea(pArea));
+    return card;
+  }
 
   // Title
   const titleGroup = document.createElement('div');
@@ -3529,17 +3588,11 @@ function buildMetaCard(im, idx) {
 
   leftBtns.append(copyTitleBtn, copyKwBtn);
 
-  if (existing && !existing.error && (existing.title || (existing.keywords && existing.keywords.length))) {
-    const aiBadge = document.createElement('span');
-    aiBadge.className = 'meta-badge';
-    aiBadge.innerHTML = `AI: <b>${existing.ai_generated ? 'Yes' : 'No'}</b>`;
-    leftBtns.appendChild(aiBadge);
-    if (existing.category) {
-      const catBadge = document.createElement('span');
-      catBadge.className = 'meta-badge';
-      catBadge.textContent = existing.category;
-      leftBtns.appendChild(catBadge);
-    }
+  if (existing && !existing.error && existing.category) {
+    const catBadge = document.createElement('span');
+    catBadge.className = 'meta-badge';
+    catBadge.textContent = existing.category;
+    leftBtns.appendChild(catBadge);
   }
 
   const rightBtns = document.createElement('div');
@@ -3863,11 +3916,11 @@ function buildGeminiBody(prompt, pic, mode) {
         },
         required: ['title', 'description', 'keywords', 'category', 'ai_generated']
       },
-      temperature: 0.3,
-      maxOutputTokens: 2048
+      temperature: 0.25,
+      maxOutputTokens: 700
     };
   } else if (mode === 'json') {
-    payload.generationConfig = { responseMimeType: 'application/json', maxOutputTokens: 2048 };
+    payload.generationConfig = { responseMimeType: 'application/json', temperature: 0.25, maxOutputTokens: 700 };
   }
   return payload;
 }
@@ -3986,6 +4039,68 @@ async function callGemini(item, signal, overrideModel, onStatus) {
     }
   }
   throw lastErr || new Error('Gemini API request failed after retries.');
+}
+
+async function callGeminiPrompt(item, signal, overrideModel, onStatus) {
+  const key = getKey();
+  const primaryModel = overrideModel || getModel();
+  const pic = await prepareItemPayload(item);
+  const instruction = buildImagePromptInstruction();
+  const prompt = pic
+    ? instruction
+    : `${instruction}\n\nNo preview available for this ${item.kindLabel || 'asset'}. Infer accurately from filename: "${item.displayName}".`;
+
+  const modelQueue = overrideModel
+    ? [overrideModel]
+    : [primaryModel, ...FALLBACK_MODELS.filter(m => m !== primaryModel)];
+
+  let lastErr = null;
+  for (let mIdx = 0; mIdx < modelQueue.length; mIdx++) {
+    const model = modelQueue[mIdx];
+    const maxAttempts = mIdx === 0 ? 3 : 2;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      if (signal && signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      try {
+        if (onStatus) {
+          if (mIdx > 0 && attempt === 1) onStatus(`Model busy, switching to ${model}…`);
+          else if (attempt > 1) onStatus(`Retrying ${model} (attempt ${attempt}/${maxAttempts})…`);
+        }
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const parts = [{ text: prompt }];
+        if (pic && pic.data) parts.push({ inline_data: { mime_type: pic.mime, data: pic.data } });
+        const body = JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { temperature: 0.35, maxOutputTokens: 320 }
+        });
+        const res = await apiHttp(url, { method: 'POST', body, timeoutMs: REQUEST_TIMEOUT_MS, signal });
+        if (!res || !res.ok) {
+          const status = res ? res.status : 0;
+          let msg = `Gemini API error (${status || 'network'})`;
+          try { const j = await res.json(); if (j?.error?.message) msg = `Gemini error (${status}): ${j.error.message}`; } catch (_) {}
+          const err = new Error(msg); err.status = status; throw err;
+        }
+        const data = await res.json();
+        const candidate = data?.candidates?.[0];
+        if (!candidate) throw new Error('Gemini returned no prompt.');
+        const text = (candidate.content?.parts || []).filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('').trim();
+        if (!text) throw new Error('Gemini returned an empty prompt.');
+        return text.replace(/^["'`]+|["'`]+$/g, '').trim();
+      } catch (err) {
+        if (err && err.name === 'AbortError' && signal && signal.aborted) throw err;
+        lastErr = err;
+        const status = err?.status || 0;
+        if (status === 404 && !overrideModel) break;
+        const transient = isTransientGeminiError(status, err?.message) || err?.name === 'AbortError';
+        if (!transient) throw err;
+        if (attempt < maxAttempts) {
+          const waitMs = Math.round((1200 * Math.pow(2, attempt - 1)) + Math.random() * 400);
+          if (onStatus) onStatus(`High demand (${status || 'timeout'}), retrying in ${(waitMs / 1000).toFixed(1)}s…`);
+          await sleepWithAbort(waitMs, signal);
+        }
+      }
+    }
+  }
+  throw lastErr || new Error('Gemini prompt generation failed after retries.');
 }
 
 function clampMetadata(m, item) {
@@ -4127,7 +4242,7 @@ function renderResults() {
 }
 
 async function regenerateItem(itemId, btn) {
-  if (!requireAuth('generate metadata')) return;
+  if (!requireAuth(appMode === 'prompt' ? 'generate prompts' : 'generate metadata')) return;
   const item = images.find(im => im.id === itemId);
   if (!item) return;
   if (!getKey()) { showError('Please add your Gemini API key first in "API Keys".'); return; }
@@ -4136,32 +4251,47 @@ async function regenerateItem(itemId, btn) {
     $('upgradeModal').classList.remove('hidden');
     return;
   }
+  const isPrompt = appMode === 'prompt';
   hideError(); hideStatus();
   item._isGenerating = true;
-  item._errorText = '';
-  item._statusText = 'Generating title & keywords…';
+  if (isPrompt) { item._promptError = ''; item._statusText = 'Generating prompt…'; }
+  else { item._errorText = ''; item._statusText = 'Generating title & keywords…'; }
   updateCardInPlace(item.id);
-  scrollCardIntoView(item.id);
   try {
-    const m = await callGemini(item, null, null, statusText => {
-      item._statusText = statusText;
-      updateCardInPlace(item.id);
-    });
-    const rec = clampMetadata(m, item);
-    syncItemResult(item, rec);
-    consumeCredit(1);
-    showStatus(`Regenerated metadata for ${item.displayName} (1 credit used).`);
+    if (isPrompt) {
+      const pText = await callGeminiPrompt(item, null, null, statusText => {
+        item._statusText = statusText;
+        updateCardInPlace(item.id);
+      });
+      item.generatedPrompt = pText;
+      item._promptError = '';
+      consumeCredit(1);
+      showStatus(`Regenerated prompt for ${item.displayName} (1 credit used).`);
+    } else {
+      const m = await callGemini(item, null, null, statusText => {
+        item._statusText = statusText;
+        updateCardInPlace(item.id);
+      });
+      const rec = clampMetadata(m, item);
+      syncItemResult(item, rec);
+      consumeCredit(1);
+      showStatus(`Regenerated metadata for ${item.displayName} (1 credit used).`);
+    }
   } catch (err) {
-    item._errorText = err.message;
-    const rec = getOrCreateItemResult(item);
-    rec.error = err.message;
-    syncItemResult(item, rec);
+    if (isPrompt) {
+      item._promptError = err.message;
+    } else {
+      item._errorText = err.message;
+      const rec = getOrCreateItemResult(item);
+      rec.error = err.message;
+      syncItemResult(item, rec);
+    }
     showError(`Failed for ${item.displayName}: ${err.message}`);
   } finally {
     item._isGenerating = false;
     item._statusText = '';
     updateCardInPlace(item.id);
-    renderResults();
+    if (!isPrompt) renderResults();
   }
 }
 
@@ -4185,7 +4315,7 @@ function updateProgress(done, total) {
 }
 function startLoading(total) {
   loadStart = Date.now();
-  $('loadingStep').textContent = 'Generating metadata…';
+  $('loadingStep').textContent = appMode === 'prompt' ? 'Generating prompts…' : 'Generating metadata…';
   $('loadingElapsed').textContent = '0s';
   updateProgress(0, total);
   $('loadingWrap').classList.remove('hidden');
@@ -4201,8 +4331,9 @@ $('stopBtn').onclick = () => {
   if (activeAbort) activeAbort.abort('stopped');
 };
 
-$('generateBtn').onclick = async () => {
-  if (!requireAuth('generate metadata')) return;
+async function runBatchGeneration() {
+  const isPrompt = appMode === 'prompt';
+  if (!requireAuth(isPrompt ? 'generate prompts' : 'generate metadata')) return;
   hideError(); hideStatus();
   if (!getKey()) {
     showError('Please add your Gemini API key first. Open "API Keys", paste your key, and press Verify & Save.');
@@ -4222,19 +4353,29 @@ $('generateBtn').onclick = async () => {
   stopRequested = false;
   activeAbort = new AbortController();
   $('generateBtn').disabled = true;
+  if ($('regenAllBtn')) $('regenAllBtn').disabled = true;
   $('stopBtn').classList.remove('hidden');
 
   const total = images.length;
   startLoading(total);
-  results.length = 0;
+  if (!isPrompt) results.length = 0;
   images.forEach(im => {
-    im.result = null;
-    im._errorText = '';
+    if (isPrompt) {
+      im.generatedPrompt = '';
+      im._promptError = '';
+    } else {
+      im.result = null;
+      im._errorText = '';
+    }
     im._isGenerating = false;
     im._statusText = '';
   });
   renderThumbs();
-  renderResults();
+  if (!isPrompt) renderResults();
+
+  // Start at card #1 at the top
+  const listWrap = $('thumbs');
+  if (listWrap) listWrap.scrollTo({ top: 0, behavior: 'smooth' });
 
   const ordered = new Array(total);
   let nextIdx = 0, done = 0, failCount = 0, firstError = '';
@@ -4250,25 +4391,40 @@ $('generateBtn').onclick = async () => {
       if (i >= total) return;
       const item = images[i];
       item._isGenerating = true;
-      item._errorText = '';
-      item._statusText = `Generating #${i + 1} of ${total}…`;
-      $('loadingStep').textContent = `Generating #${i + 1} of ${total}: ${item.displayName}`;
+      if (isPrompt) item._promptError = '';
+      else item._errorText = '';
+      item._statusText = isPrompt ? `Generating prompt #${i + 1} of ${total}…` : `Generating #${i + 1} of ${total}…`;
+      $('loadingStep').textContent = `${isPrompt ? 'Prompt' : 'Generating'} #${i + 1} of ${total}: ${item.displayName}`;
       updateCardInPlace(item.id);
-      scrollCardIntoView(item.id);
 
+      let succeeded = false;
       try {
-        const m = await callGemini(item, activeAbort.signal, null, statusText => {
-          item._statusText = statusText;
-          $('loadingStep').textContent = `${item.displayName}: ${statusText}`;
-          updateCardInPlace(item.id);
-        });
-        const rec = clampMetadata(m, item);
-        ordered[i] = rec;
-        item.result = rec;
-        item._draftTitle = rec.title;
-        item._draftDesc = rec.description;
-        item._draftKeywords = rec.keywords.slice();
-        consumeCredit(1);
+        if (isPrompt) {
+          const pText = await callGeminiPrompt(item, activeAbort.signal, null, statusText => {
+            item._statusText = statusText;
+            $('loadingStep').textContent = `${item.displayName}: ${statusText}`;
+            updateCardInPlace(item.id);
+          });
+          item.generatedPrompt = pText;
+          item._promptError = '';
+          ordered[i] = { id: item.id, name: item.displayName, prompt: pText, error: '' };
+          consumeCredit(1);
+          succeeded = true;
+        } else {
+          const m = await callGemini(item, activeAbort.signal, null, statusText => {
+            item._statusText = statusText;
+            $('loadingStep').textContent = `${item.displayName}: ${statusText}`;
+            updateCardInPlace(item.id);
+          });
+          const rec = clampMetadata(m, item);
+          ordered[i] = rec;
+          item.result = rec;
+          item._draftTitle = rec.title;
+          item._draftDesc = rec.description;
+          item._draftKeywords = rec.keywords.slice();
+          consumeCredit(1);
+          succeeded = true;
+        }
       } catch (err) {
         if (stopRequested) {
           item._isGenerating = false;
@@ -4277,12 +4433,17 @@ $('generateBtn').onclick = async () => {
           return;
         }
         failCount++;
-        const message = err.name === 'AbortError' ? 'Request timed out. Try again.' : err.message;
+        const message = err.name === 'AbortError' ? 'Request timed out (over 6s). Try again.' : err.message;
         if (!firstError) firstError = `${item.displayName}: ${message}`;
-        const errRec = { id: item.id, name: item.displayName, url: item.url, title: '', description: '', keywords: [], category: '', ai_generated: false, error: message };
-        ordered[i] = errRec;
-        item.result = errRec;
-        item._errorText = message;
+        if (isPrompt) {
+          item._promptError = message;
+          ordered[i] = { id: item.id, name: item.displayName, prompt: '', error: message };
+        } else {
+          const errRec = { id: item.id, name: item.displayName, url: item.url, title: '', description: '', keywords: [], category: '', ai_generated: false, error: message };
+          ordered[i] = errRec;
+          item.result = errRec;
+          item._errorText = message;
+        }
       } finally {
         item._isGenerating = false;
         item._statusText = '';
@@ -4290,10 +4451,17 @@ $('generateBtn').onclick = async () => {
 
       done++;
       updateProgress(done, total);
-      results.length = 0;
-      ordered.forEach(entry => { if (entry) results.push(entry); });
+      if (!isPrompt) {
+        results.length = 0;
+        ordered.forEach(entry => { if (entry) results.push(entry); });
+      }
       updateCardInPlace(item.id);
-      renderResults();
+      if (!isPrompt) renderResults();
+
+      // Scroll smoothly to each card when its content is ready (keep #1 at top until #2 is ready)
+      if (i >= 1) {
+        scrollCardIntoView(item.id);
+      }
     }
   }
 
@@ -4301,13 +4469,16 @@ $('generateBtn').onclick = async () => {
   stopLoading();
   $('loadingWrap').classList.add('hidden');
   $('generateBtn').disabled = false;
+  if ($('regenAllBtn')) $('regenAllBtn').disabled = false;
   $('stopBtn').classList.add('hidden');
   activeAbort = null;
 
-  const successList = results.filter(r => !r.error);
-  if (successList.length > 0) saveBatchToHistory(platform, successList);
+  const successCount = ordered.filter(r => r && !r.error).length;
+  if (!isPrompt) {
+    const successList = results.filter(r => !r.error);
+    if (successList.length > 0) saveBatchToHistory(platform, successList);
+  }
 
-  const successCount = successList.length;
   if (stopRequested) {
     showError(`Stopped. Generated ${successCount} of ${total} images.${firstError ? ' (' + firstError + ')' : ''}`);
   } else if (failCount > 0 && successCount === 0) {
@@ -4317,9 +4488,13 @@ $('generateBtn').onclick = async () => {
     if (successCount > 0) showStatus(`Done — ${successCount} generated (${successCount} credits used).`);
   } else if (successCount > 0) {
     const secs = ((Date.now() - loadStart) / 1000).toFixed(1);
-    showStatus(`Done — generated metadata for ${successCount} ${successCount === 1 ? 'image' : 'images'} in ${secs}s (${successCount} ${successCount === 1 ? 'credit' : 'credits'} used).`);
+    const kindWord = isPrompt ? 'prompts' : 'metadata';
+    showStatus(`Done — generated ${kindWord} for ${successCount} ${successCount === 1 ? 'image' : 'images'} in ${secs}s (${successCount} ${successCount === 1 ? 'credit' : 'credits'} used).`);
   }
-};
+}
+
+$('generateBtn').onclick = () => runBatchGeneration();
+if ($('regenAllBtn')) $('regenAllBtn').onclick = () => runBatchGeneration();
 
 // ===== CSV EXPORT =====
 function csvCell(v) { return '"' + String(v ?? '').replace(/"/g, '""') + '"'; }
@@ -4992,8 +5167,8 @@ $('profileBtn').onclick = e => {
 document.addEventListener('click', e => {
   if (!e.target.closest('.profile-wrap')) $('profileMenu').classList.add('hidden');
 });
-$('menuApiBtn').onclick = () => { $('profileMenu').classList.add('hidden'); switchView('api'); };
-$('menuUpdateBtn').onclick = () => { $('profileMenu').classList.add('hidden'); $('versionCardBtn').click(); };
+if ($('menuApiBtn')) $('menuApiBtn').onclick = () => { $('profileMenu').classList.add('hidden'); switchView('api'); };
+if ($('menuUpdateBtn')) $('menuUpdateBtn').onclick = () => { $('profileMenu').classList.add('hidden'); $('versionCardBtn').click(); };
 $('menuLogoutBtn').onclick = async () => {
   $('profileMenu').classList.add('hidden');
   if (supabaseClient) {

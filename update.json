@@ -1,7 +1,7 @@
 {
-  "versionName": "1.3.5",
-  "versionCode": 15,
-  "notes": "Vertical minimalist metadata cards with image on the left and auto-growing Title & Keywords chip boxes on the right (no inner scrollbars).\nAlways-visible Copy Title, Copy Keywords, and Regenerate buttons on every card.\nCompact horizontal drag & drop bar after uploading files, scrollable list when more than 2 files are added, and smooth auto-scroll during batch generation.\nFixed Gemini 503 high-demand errors with automatic exponential backoff retries and fallback Flash models.",
+  "versionName": "1.3.6",
+  "versionCode": 16,
+  "notes": "Prompt Maker mode now shows a dedicated inline Prompt box per image with Copy Prompt and Regenerate buttons.\nSimplified Prompt Maker sidebar to a single White Background toggle (forces pure solid white studio cutout prompts when ON).\nRemoved AI: Yes/No badge from cards, removed + New batch and Checking update from the header, and removed API Keys & Model / Check for updates from the profile dropdown.\nCompact Generate button with new Regenerate All button beside Export CSV (works for both Metadata and Prompt Maker).\nFaster professional metadata prompt (~5s target with 6s timeout + retry) and fixed scroll-on-ready behavior.",
   "apkUrl": "",
   "webUrl": "https://raw.githubusercontent.com/fardanislam47-blip/Pixlore/main/src/index.html"
 }
